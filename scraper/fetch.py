@@ -440,6 +440,51 @@ def _gcad_pick_candidate(candidates, subdiv_sig):
     return candidates[0]
 
 
+_GCAD_SUFFIXES = {"DRIVE","DR","LANE","LN","ROAD","RD","BOULEVARD","BLVD","STREET","ST","AVENUE","AVE","COURT","CT","CIRCLE","CIR",
+    "PARKWAY","PKWY","TRAIL","TRL","PLACE","PL","TERRACE","TER","CROSSING","XING","BEND","BND","COVE","CV","POINT","PT","HIGHWAY","HWY",
+    "LOOP","WAY","RUN","PATH","CREEK","CRK","RIDGE","RDG","HILL","HL","PASS","PS"}
+
+
+def enrich_by_address(records):
+    """2026-12-02: records that already have a street address but no owner / value / mail address (the lot+block path above skips them).
+    Matches situs_num + situs_street on the GCAD parcel layer; accepted only when exactly one parcel fits."""
+    targets = [r for r in records if r.get("address") and not (r.get("prop_id") and r.get("appraised_value") and r.get("owner"))]
+    hits = 0
+    for rec in targets:
+        toks = re.findall(r"[A-Z0-9]+", rec["address"].upper())
+        if len(toks) < 2 or not toks[0].isdigit():
+            continue
+        core = toks[1:]
+        if core and core[-1] in _GCAD_SUFFIXES:
+            core = core[:-1]
+        if not core:
+            continue
+        name = " ".join(core).replace("'", "''")
+        try:
+            cands = _gcad_query(f"situs_num='{toks[0]}' AND UPPER(situs_street) LIKE '{name}%'")
+        except Exception as e:
+            log.warning(f"  GCAD address lookup failed for {rec['address']}: {e}")
+            continue
+        if len({c.get("prop_id") for c in cands}) != 1:
+            continue
+        c = cands[0]
+        if not rec.get("owner") and c.get("file_as_name"):
+            rec["owner"] = str(c["file_as_name"]).title()
+            rec["flags"] = [f for f in rec.get("flags", []) if f != "NO OWNER - PARSE MISS"]
+            rec["enrich_source"] = "GCAD:address (owner from roll)"
+        if not rec.get("mail_addr") and c.get("addr_line1"):
+            rec["mail_addr"] = ", ".join(str(x) for x in (c.get("addr_line1"), c.get("addr_city"), c.get("addr_state"), c.get("zip")) if x)
+        if not rec.get("appraised_value") and c.get("market"):
+            rec["appraised_value"] = c["market"]
+        if not rec.get("prop_id") and c.get("prop_id"):
+            rec["prop_id"] = c["prop_id"]
+        if not rec.get("deed_date") and c.get("Deed_Date"):
+            rec["deed_date"] = c["Deed_Date"]
+        hits += 1
+        time.sleep(0.2)
+    log.info(f"GCAD address enrichment: {hits}/{len(targets)} matched a parcel")
+
+
 def enrich_from_gcad(records):
     """Fills address/owner/mail address/value for any record that captured
     a LOT/BLOCK legal description (see extract_legal_lot_block) but is
@@ -706,6 +751,10 @@ def main():
     # just append new ones here, purge runs separately per repo convention.
     # prev_records entries were mutated in place above for any backfills.
     all_records = prev_records + new_records
+    try:
+        enrich_by_address(all_records)
+    except Exception as e:
+        log.warning(f"GCAD address enrichment skipped: {e}")
 
     try:
         all_records = fetch_on_market_status(all_records)
