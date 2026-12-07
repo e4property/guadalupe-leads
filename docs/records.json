@@ -630,7 +630,7 @@
     "score": 8,
     "on_market": false,
     "on_market_status": "SOLD",
-    "on_market_checked_at": "2026-11-30T18:46:46Z",
+    "on_market_checked_at": "2026-12-07T18:47:23Z",
     "enrich_source": "GCAD:address (owner from roll)"
   },
   {
@@ -673,7 +673,7 @@
     "score": 8,
     "on_market": false,
     "on_market_status": "OFF_MARKET",
-    "on_market_checked_at": "2026-11-30T18:46:47Z"
+    "on_market_checked_at": "2026-12-07T18:47:25Z"
   },
   {
     "type": "NOF",
@@ -755,7 +755,7 @@
     "score": 8,
     "on_market": false,
     "on_market_status": "SOLD",
-    "on_market_checked_at": "2026-11-30T18:46:49Z",
+    "on_market_checked_at": "2026-12-07T18:47:27Z",
     "enrich_source": "GCAD:address (owner from roll)"
   },
   {
@@ -880,7 +880,7 @@
     "score": 8,
     "on_market": false,
     "on_market_status": "SOLD",
-    "on_market_checked_at": "2026-11-30T18:46:51Z"
+    "on_market_checked_at": "2026-12-07T18:47:29Z"
   },
   {
     "type": "NOF",
@@ -1045,7 +1045,7 @@
     "score": 8,
     "on_market": false,
     "on_market_status": "SOLD",
-    "on_market_checked_at": "2026-11-30T18:46:52Z"
+    "on_market_checked_at": "2026-12-07T18:47:31Z"
   },
   {
     "type": "NOF",
@@ -1087,7 +1087,7 @@
     "score": 8,
     "on_market": false,
     "on_market_status": "SOLD",
-    "on_market_checked_at": "2026-11-30T18:46:54Z"
+    "on_market_checked_at": "2026-12-07T18:47:32Z"
   },
   {
     "type": "NOF",
@@ -1130,7 +1130,7 @@
     "score": 8,
     "on_market": false,
     "on_market_status": "SOLD",
-    "on_market_checked_at": "2026-11-30T18:46:55Z"
+    "on_market_checked_at": "2026-12-07T18:47:34Z"
   },
   {
     "type": "NOF",
@@ -1170,7 +1170,7 @@
     "land_value": "",
     "stacked": false,
     "score": 8,
-    "on_market_checked_at": "2026-11-30T18:46:58Z"
+    "on_market_checked_at": "2026-12-07T18:47:39Z"
   },
   {
     "type": "NOF",
@@ -1212,7 +1212,7 @@
     "score": 8,
     "on_market": false,
     "on_market_status": "SOLD",
-    "on_market_checked_at": "2026-11-30T18:46:59Z"
+    "on_market_checked_at": "2026-12-07T18:47:40Z"
   },
   {
     "type": "NOF",
@@ -1254,7 +1254,7 @@
     "score": 8,
     "on_market": false,
     "on_market_status": "SOLD",
-    "on_market_checked_at": "2026-11-30T18:47:01Z"
+    "on_market_checked_at": "2026-12-07T18:47:42Z"
   },
   {
     "type": "NOF",
