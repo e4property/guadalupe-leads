@@ -43,7 +43,7 @@
     "arv_sqft": "",
     "on_market": false,
     "on_market_status": "OFF_MARKET",
-    "on_market_checked_at": "2026-12-08T03:20:40Z",
+    "on_market_checked_at": "2026-12-15T10:22:41Z",
     "ghl_pushed": false,
     "ghl_pushed_at": "",
     "ghl_id": ""
@@ -1296,10 +1296,10 @@
     "score": 8,
     "on_market": false,
     "on_market_status": "SOLD",
-    "on_market_checked_at": "2026-12-08T03:20:42Z",
-    "arv_estimate": 449412,
+    "on_market_checked_at": "2026-12-15T10:22:43Z",
+    "arv_estimate": 294990,
     "arv_status": "SOLD",
-    "arv_sqft": 3312,
+    "arv_sqft": 3270,
     "enrich_source": "GCAD:address (owner from roll)"
   },
   {
@@ -1340,7 +1340,7 @@
     "land_value": "",
     "stacked": false,
     "score": 8,
-    "on_market_checked_at": "2026-12-08T03:20:46Z",
+    "on_market_checked_at": "2026-12-15T10:23:01Z",
     "on_market": true,
     "on_market_status": "FOR_RENT"
   },
@@ -1383,7 +1383,7 @@
     "land_value": "",
     "stacked": false,
     "score": 8,
-    "on_market_checked_at": "2026-12-08T03:20:47Z",
+    "on_market_checked_at": "2026-12-15T10:23:06Z",
     "on_market": true,
     "on_market_status": "FOR_RENT"
   },
