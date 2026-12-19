@@ -1962,7 +1962,7 @@
     "score": 8,
     "on_market": false,
     "on_market_status": "SOLD",
-    "on_market_checked_at": "2026-12-11T20:54:34Z"
+    "on_market_checked_at": "2026-12-19T14:42:14Z"
   },
   {
     "type": "NOF",
@@ -2005,7 +2005,7 @@
     "enrich_source": "GCAD:address (owner from roll)",
     "on_market": false,
     "on_market_status": "SOLD",
-    "on_market_checked_at": "2026-12-11T20:54:36Z"
+    "on_market_checked_at": "2026-12-19T14:42:15Z"
   },
   {
     "type": "NOF",
@@ -2126,7 +2126,7 @@
     "land_value": "",
     "stacked": false,
     "score": 8,
-    "on_market_checked_at": "2026-12-11T20:54:38Z"
+    "on_market_checked_at": "2026-12-19T14:42:17Z"
   },
   {
     "type": "NOF",
@@ -2166,7 +2166,7 @@
     "land_value": "",
     "stacked": false,
     "score": 8,
-    "on_market_checked_at": "2026-12-11T20:54:40Z"
+    "on_market_checked_at": "2026-12-19T14:42:19Z"
   },
   {
     "type": "NOF",
@@ -2206,7 +2206,7 @@
     "land_value": "",
     "stacked": false,
     "score": 8,
-    "on_market_checked_at": "2026-12-11T20:54:42Z"
+    "on_market_checked_at": "2026-12-19T14:42:21Z"
   },
   {
     "type": "NOF",
@@ -2248,7 +2248,7 @@
     "score": 8,
     "on_market": false,
     "on_market_status": "SOLD",
-    "on_market_checked_at": "2026-12-11T20:54:44Z"
+    "on_market_checked_at": "2026-12-19T14:42:23Z"
   },
   {
     "type": "NOF",
