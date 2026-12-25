@@ -46,7 +46,8 @@
     "on_market_checked_at": "2026-12-22T14:23:58Z",
     "ghl_pushed": false,
     "ghl_pushed_at": "",
-    "ghl_id": ""
+    "ghl_id": "",
+    "notice_key": "18954da74c6a"
   },
   {
     "type": "NOF",
@@ -133,7 +134,8 @@
     "arv_estimate": null,
     "arv_status": null,
     "arv_sqft": null,
-    "hand_verified": true
+    "hand_verified": true,
+    "notice_key": "67cf0dd9683a"
   },
   {
     "type": "NOF",
@@ -177,7 +179,8 @@
     "on_market_status": "OFF_MARKET",
     "on_market_checked_at": "2026-12-24T14:42:01Z",
     "enrich_source": "GCAD:address (owner from roll)",
-    "hand_verified": true
+    "hand_verified": true,
+    "notice_key": "5f9628e94e7b"
   },
   {
     "type": "NOF",
@@ -220,7 +223,8 @@
     "on_market": false,
     "on_market_status": "",
     "on_market_checked_at": "2026-12-25T14:42:06Z",
-    "hand_verified": true
+    "hand_verified": true,
+    "notice_key": "c5f840327401"
   },
   {
     "type": "NOF",
@@ -263,7 +267,8 @@
     "on_market": false,
     "on_market_status": "SOLD",
     "on_market_checked_at": "2026-12-25T14:42:08Z",
-    "hand_verified": true
+    "hand_verified": true,
+    "notice_key": "81b164dfc895"
   },
   {
     "type": "NOF",
@@ -306,7 +311,8 @@
     "on_market": false,
     "on_market_status": "SOLD",
     "on_market_checked_at": "2026-12-25T14:42:09Z",
-    "hand_verified": true
+    "hand_verified": true,
+    "notice_key": "988f7f7b1159"
   },
   {
     "type": "NOF",
@@ -349,7 +355,8 @@
     "on_market": false,
     "on_market_status": "SOLD",
     "on_market_checked_at": "2026-12-23T14:41:35Z",
-    "hand_verified": true
+    "hand_verified": true,
+    "notice_key": "b2e67e094a78"
   },
   {
     "type": "NOF",
@@ -392,7 +399,8 @@
     "on_market": false,
     "on_market_status": "SOLD",
     "on_market_checked_at": "2026-12-23T14:41:36Z",
-    "hand_verified": true
+    "hand_verified": true,
+    "notice_key": "29d8402dcf3d"
   },
   {
     "type": "NOF",
@@ -434,7 +442,8 @@
     "score": 8,
     "on_market_checked_at": "2026-12-23T14:41:38Z",
     "enrich_source": "GCAD:address (owner from roll)",
-    "hand_verified": true
+    "hand_verified": true,
+    "notice_key": "a08c7c818c54"
   },
   {
     "type": "NOF",
@@ -476,7 +485,8 @@
     "score": 8,
     "on_market": false,
     "on_market_status": "SOLD",
-    "on_market_checked_at": "2026-12-23T14:41:40Z"
+    "on_market_checked_at": "2026-12-23T14:41:40Z",
+    "notice_key": "544df3b4b119"
   },
   {
     "type": "NOF",
@@ -519,7 +529,8 @@
     "on_market": true,
     "on_market_status": "FOR_SALE",
     "on_market_checked_at": "2026-12-23T14:41:41Z",
-    "hand_verified": true
+    "hand_verified": true,
+    "notice_key": "840ffde8ef22"
   },
   {
     "type": "NOF",
@@ -562,7 +573,8 @@
     "on_market": false,
     "on_market_status": "SOLD",
     "on_market_checked_at": "2026-12-25T14:42:11Z",
-    "hand_verified": true
+    "hand_verified": true,
+    "notice_key": "3f4e42b52874"
   },
   {
     "type": "NOF",
@@ -603,7 +615,8 @@
     "land_value": "",
     "stacked": false,
     "score": 4,
-    "hand_verified": true
+    "hand_verified": true,
+    "notice_key": "36145d621e00"
   },
   {
     "type": "NOF",
@@ -647,7 +660,8 @@
     "on_market_status": "SOLD",
     "on_market_checked_at": "2026-12-22T14:24:00Z",
     "enrich_source": "GCAD:address (owner from roll)",
-    "hand_verified": true
+    "hand_verified": true,
+    "notice_key": "e67b522fa806"
   },
   {
     "type": "NOF",
@@ -690,7 +704,8 @@
     "on_market": false,
     "on_market_status": "OFF_MARKET",
     "on_market_checked_at": "2026-12-22T14:24:01Z",
-    "hand_verified": true
+    "hand_verified": true,
+    "notice_key": "64107f3bdb84"
   },
   {
     "type": "NOF",
@@ -733,7 +748,8 @@
     "on_market": false,
     "on_market_status": "",
     "on_market_checked_at": "2026-12-25T14:42:13Z",
-    "hand_verified": true
+    "hand_verified": true,
+    "notice_key": "d89c59718a85"
   },
   {
     "type": "NOF",
@@ -776,7 +792,8 @@
     "on_market": false,
     "on_market_status": "SOLD",
     "on_market_checked_at": "2026-12-22T14:24:03Z",
-    "enrich_source": "GCAD:address (owner from roll)"
+    "enrich_source": "GCAD:address (owner from roll)",
+    "notice_key": "739178e29ef7"
   },
   {
     "type": "NOF",
@@ -819,7 +836,8 @@
     "on_market": false,
     "on_market_status": "",
     "on_market_checked_at": "2026-12-25T14:42:15Z",
-    "hand_verified": true
+    "hand_verified": true,
+    "notice_key": "a0f0afc9cef7"
   },
   {
     "type": "NOF",
@@ -862,7 +880,8 @@
     "on_market": false,
     "on_market_status": "SOLD",
     "on_market_checked_at": "2026-12-25T14:42:17Z",
-    "hand_verified": true
+    "hand_verified": true,
+    "notice_key": "a9fc460caede"
   },
   {
     "type": "NOF",
@@ -904,7 +923,8 @@
     "score": 8,
     "on_market": false,
     "on_market_status": "SOLD",
-    "on_market_checked_at": "2026-12-22T14:24:04Z"
+    "on_market_checked_at": "2026-12-22T14:24:04Z",
+    "notice_key": "3f7c94d10861"
   },
   {
     "type": "NOF",
@@ -945,7 +965,8 @@
     "land_value": "",
     "stacked": false,
     "score": 4,
-    "hand_verified": true
+    "hand_verified": true,
+    "notice_key": "e6f755692c78"
   },
   {
     "type": "NOF",
@@ -988,7 +1009,8 @@
     "on_market": false,
     "on_market_status": "SOLD",
     "on_market_checked_at": "2026-12-24T14:42:03Z",
-    "hand_verified": true
+    "hand_verified": true,
+    "notice_key": "3e0675e56868"
   },
   {
     "type": "NOF",
@@ -1031,7 +1053,8 @@
     "on_market": false,
     "on_market_status": "OFF_MARKET",
     "on_market_checked_at": "2026-12-25T14:42:19Z",
-    "hand_verified": true
+    "hand_verified": true,
+    "notice_key": "37aee72467b9"
   },
   {
     "type": "NOF",
@@ -1074,7 +1097,8 @@
     "on_market": false,
     "on_market_status": "SOLD",
     "on_market_checked_at": "2026-12-22T14:24:06Z",
-    "hand_verified": true
+    "hand_verified": true,
+    "notice_key": "ec7cbbc5ff5b"
   },
   {
     "type": "NOF",
@@ -1117,7 +1141,8 @@
     "on_market": false,
     "on_market_status": "SOLD",
     "on_market_checked_at": "2026-12-22T14:24:07Z",
-    "hand_verified": true
+    "hand_verified": true,
+    "notice_key": "697a4bef8ff9"
   },
   {
     "type": "NOF",
@@ -1160,7 +1185,8 @@
     "on_market": false,
     "on_market_status": "SOLD",
     "on_market_checked_at": "2026-12-22T14:24:09Z",
-    "hand_verified": true
+    "hand_verified": true,
+    "notice_key": "9a4aef787431"
   },
   {
     "type": "NOF",
@@ -1201,7 +1227,8 @@
     "stacked": false,
     "score": 8,
     "on_market_checked_at": "2026-12-22T14:24:11Z",
-    "hand_verified": true
+    "hand_verified": true,
+    "notice_key": "bf95bcc82101"
   },
   {
     "type": "NOF",
@@ -1244,7 +1271,8 @@
     "on_market": false,
     "on_market_status": "SOLD",
     "on_market_checked_at": "2026-12-22T14:24:13Z",
-    "hand_verified": true
+    "hand_verified": true,
+    "notice_key": "4326bc549871"
   },
   {
     "type": "NOF",
@@ -1287,7 +1315,8 @@
     "on_market": false,
     "on_market_status": "SOLD",
     "on_market_checked_at": "2026-12-22T14:41:52Z",
-    "hand_verified": true
+    "hand_verified": true,
+    "notice_key": "899c5da14c85"
   },
   {
     "type": "NOF",
@@ -1334,7 +1363,8 @@
     "arv_status": "SOLD",
     "arv_sqft": 3270,
     "enrich_source": "GCAD:address (owner from roll)",
-    "hand_verified": true
+    "hand_verified": true,
+    "notice_key": "9304e736f779"
   },
   {
     "type": "NOF",
@@ -1377,7 +1407,8 @@
     "on_market_checked_at": "2026-12-25T14:42:20Z",
     "on_market": false,
     "on_market_status": "",
-    "hand_verified": true
+    "hand_verified": true,
+    "notice_key": "c2a2e3404c9e"
   },
   {
     "type": "NOF",
@@ -1420,7 +1451,8 @@
     "on_market_checked_at": "2026-12-22T14:41:58Z",
     "on_market": true,
     "on_market_status": "FOR_RENT",
-    "hand_verified": true
+    "hand_verified": true,
+    "notice_key": "9c62507d27a3"
   },
   {
     "type": "NOF",
@@ -1462,7 +1494,8 @@
     "score": 8,
     "on_market_checked_at": "2026-12-24T14:42:04Z",
     "enrich_source": "GCAD:address (owner from roll)",
-    "hand_verified": true
+    "hand_verified": true,
+    "notice_key": "7b76a97b8982"
   },
   {
     "type": "NOF",
@@ -1505,7 +1538,8 @@
     "on_market": false,
     "on_market_status": "SOLD",
     "on_market_checked_at": "2026-12-25T14:42:22Z",
-    "hand_verified": true
+    "hand_verified": true,
+    "notice_key": "bbfe1fd83d8f"
   },
   {
     "type": "NOF",
@@ -1548,7 +1582,8 @@
     "on_market": false,
     "on_market_status": "SOLD",
     "on_market_checked_at": "2026-12-24T14:42:06Z",
-    "hand_verified": true
+    "hand_verified": true,
+    "notice_key": "a52fce6a1a9c"
   },
   {
     "type": "NOF",
@@ -1591,7 +1626,8 @@
     "on_market": false,
     "on_market_status": "OFF_MARKET",
     "on_market_checked_at": "2026-12-25T14:42:23Z",
-    "hand_verified": true
+    "hand_verified": true,
+    "notice_key": "5555fa60ac5c"
   },
   {
     "type": "NOF",
@@ -1634,7 +1670,8 @@
     "on_market": false,
     "on_market_status": "",
     "on_market_checked_at": "2026-12-25T14:42:25Z",
-    "hand_verified": true
+    "hand_verified": true,
+    "notice_key": "6eda15a20e0d"
   },
   {
     "type": "NOF",
@@ -1643,7 +1680,7 @@
     "owner": "Leitch Robert Scott",
     "address": "4093 LILY GLADE LN",
     "mail_addr": "",
-    "city": "",
+    "city": "SEGUIN",
     "zip": "",
     "school_dist": "",
     "date_filed": "",
@@ -1657,9 +1694,9 @@
       "NEW"
     ],
     "doc_number": "202099017066",
-    "lender": "",
+    "lender": "M&T Bank",
     "loan_amount": "",
-    "loan_date": "",
+    "loan_date": "01/06/2023",
     "trustee": "",
     "sale_date_arcgis": "",
     "tenure_years": null,
@@ -1676,7 +1713,8 @@
     "score": 8,
     "on_market": true,
     "on_market_status": "PENDING",
-    "on_market_checked_at": "2026-12-18T15:55:39Z"
+    "on_market_checked_at": "2026-12-25T18:13:46Z",
+    "notice_key": "a47cb8e4344f"
   },
   {
     "type": "NOF",
@@ -1719,7 +1757,8 @@
     "on_market_checked_at": "2026-12-25T14:42:27Z",
     "on_market": false,
     "on_market_status": "SOLD",
-    "hand_verified": true
+    "hand_verified": true,
+    "notice_key": "b03ff75ce8ae"
   },
   {
     "type": "NOF",
@@ -1761,8 +1800,9 @@
     "score": 8,
     "on_market": false,
     "on_market_status": "SOLD",
-    "on_market_checked_at": "2026-12-18T15:55:43Z",
-    "hand_verified": true
+    "on_market_checked_at": "2026-12-25T18:13:48Z",
+    "hand_verified": true,
+    "notice_key": "ab77c5884ed8"
   },
   {
     "type": "NOF",
@@ -1805,7 +1845,8 @@
     "on_market_checked_at": "2026-12-25T14:42:28Z",
     "on_market": false,
     "on_market_status": "SOLD",
-    "hand_verified": true
+    "hand_verified": true,
+    "notice_key": "4901ad05c9a4"
   },
   {
     "type": "NOF",
@@ -1847,8 +1888,9 @@
     "score": 8,
     "on_market": false,
     "on_market_status": "SOLD",
-    "on_market_checked_at": "2026-12-18T15:55:46Z",
-    "hand_verified": true
+    "on_market_checked_at": "2026-12-25T18:13:51Z",
+    "hand_verified": true,
+    "notice_key": "73a13e90bd57"
   },
   {
     "type": "NOF",
@@ -1889,8 +1931,9 @@
     "stacked": false,
     "score": 8,
     "enrich_source": "GCAD:address (owner from roll)",
-    "on_market_checked_at": "2026-12-18T15:55:48Z",
-    "hand_verified": true
+    "on_market_checked_at": "2026-12-25T18:13:55Z",
+    "hand_verified": true,
+    "notice_key": "f95a1b55fc31"
   },
   {
     "type": "NOF",
@@ -1933,7 +1976,8 @@
     "on_market": false,
     "on_market_status": "SOLD",
     "on_market_checked_at": "2026-12-25T14:42:29Z",
-    "hand_verified": true
+    "hand_verified": true,
+    "notice_key": "d9838505a27d"
   },
   {
     "type": "NOF",
@@ -1976,7 +2020,8 @@
     "on_market": false,
     "on_market_status": "",
     "on_market_checked_at": "2026-12-25T14:42:32Z",
-    "hand_verified": true
+    "hand_verified": true,
+    "notice_key": "bdfc80f89fe9"
   },
   {
     "type": "NOF",
@@ -2018,7 +2063,8 @@
     "score": 8,
     "on_market": false,
     "on_market_status": "SOLD",
-    "on_market_checked_at": "2026-12-19T14:42:14Z"
+    "on_market_checked_at": "2026-12-19T14:42:14Z",
+    "notice_key": "06d0e65883d4"
   },
   {
     "type": "NOF",
@@ -2061,7 +2107,8 @@
     "enrich_source": "GCAD:address (owner from roll)",
     "on_market": false,
     "on_market_status": "SOLD",
-    "on_market_checked_at": "2026-12-19T14:42:15Z"
+    "on_market_checked_at": "2026-12-19T14:42:15Z",
+    "notice_key": "d9906ede2ca9"
   },
   {
     "type": "NOF",
@@ -2104,7 +2151,8 @@
     "on_market": false,
     "on_market_status": "",
     "on_market_checked_at": "2026-12-25T14:42:34Z",
-    "hand_verified": true
+    "hand_verified": true,
+    "notice_key": "d191d21ee0bd"
   },
   {
     "type": "NOF",
@@ -2147,7 +2195,8 @@
     "on_market": false,
     "on_market_status": "",
     "on_market_checked_at": "",
-    "hand_verified": true
+    "hand_verified": true,
+    "notice_key": "2fd3f43e3610"
   },
   {
     "type": "NOF",
@@ -2190,7 +2239,8 @@
     "on_market_checked_at": "2026-12-25T14:42:35Z",
     "on_market": false,
     "on_market_status": "SOLD",
-    "hand_verified": true
+    "hand_verified": true,
+    "notice_key": "b9f2f6bf0a41"
   },
   {
     "type": "NOF",
@@ -2231,7 +2281,8 @@
     "stacked": false,
     "score": 8,
     "on_market_checked_at": "2026-12-19T14:42:19Z",
-    "hand_verified": true
+    "hand_verified": true,
+    "notice_key": "6aa1e6c72177"
   },
   {
     "type": "NOF",
@@ -2272,7 +2323,8 @@
     "stacked": false,
     "score": 8,
     "on_market_checked_at": "2026-12-19T14:42:21Z",
-    "hand_verified": true
+    "hand_verified": true,
+    "notice_key": "64a65bd1c38c"
   },
   {
     "type": "NOF",
@@ -2315,7 +2367,8 @@
     "on_market": false,
     "on_market_status": "SOLD",
     "on_market_checked_at": "2026-12-19T14:42:23Z",
-    "hand_verified": true
+    "hand_verified": true,
+    "notice_key": "a59577ddce96"
   },
   {
     "type": "NOF",
@@ -2356,7 +2409,8 @@
     "land_value": "",
     "stacked": false,
     "score": 4,
-    "hand_verified": true
+    "hand_verified": true,
+    "notice_key": "c0f35b15b5c3"
   },
   {
     "type": "NOF",
@@ -2399,7 +2453,8 @@
     "on_market": false,
     "on_market_status": "",
     "on_market_checked_at": "2026-12-25T14:42:37Z",
-    "hand_verified": true
+    "hand_verified": true,
+    "notice_key": "9d5e63e10ed6"
   },
   {
     "type": "NOF",
@@ -2439,10 +2494,11 @@
     "land_value": "",
     "stacked": false,
     "score": 8,
-    "on_market_checked_at": "",
+    "on_market_checked_at": "2026-12-25T18:12:52Z",
     "on_market": false,
-    "on_market_status": "",
-    "hand_verified": true
+    "on_market_status": "SOLD",
+    "hand_verified": true,
+    "notice_key": "462e81b2a5c9"
   },
   {
     "type": "NOF",
@@ -2483,7 +2539,8 @@
     "land_value": "",
     "stacked": false,
     "score": 4,
-    "hand_verified": true
+    "hand_verified": true,
+    "notice_key": "feb501cb7a9f"
   },
   {
     "type": "NOF",
@@ -2524,7 +2581,8 @@
     "stacked": false,
     "score": 8,
     "enrich_source": "GCAD:address (owner from roll)",
-    "on_market_checked_at": "2026-12-18T15:55:30Z"
+    "on_market_checked_at": "2026-12-25T18:13:57Z",
+    "notice_key": "dca40d65f753"
   },
   {
     "type": "NOF",
@@ -2565,7 +2623,8 @@
     "stacked": false,
     "score": 8,
     "enrich_source": "GCAD:address (owner from roll)",
-    "on_market_checked_at": "2026-12-18T15:55:32Z"
+    "on_market_checked_at": "2026-12-25T18:13:59Z",
+    "notice_key": "fa2aa2e24c5c"
   },
   {
     "type": "NOF",
@@ -2606,9 +2665,10 @@
     "stacked": false,
     "score": 8,
     "on_market": false,
-    "on_market_status": "",
-    "on_market_checked_at": "",
-    "hand_verified": true
+    "on_market_status": "SOLD",
+    "on_market_checked_at": "2026-12-25T18:12:54Z",
+    "hand_verified": true,
+    "notice_key": "6412973080e0"
   },
   {
     "type": "NOF",
@@ -2651,7 +2711,8 @@
     "enrich_source": "GCAD:address (owner from roll)",
     "on_market": false,
     "on_market_status": "OFF_MARKET",
-    "on_market_checked_at": "2026-12-18T15:55:33Z"
+    "on_market_checked_at": "2026-12-25T18:14:02Z",
+    "notice_key": "2096b37fe3db"
   },
   {
     "type": "NOF",
@@ -2674,9 +2735,9 @@
       "NEW"
     ],
     "doc_number": "202299012555",
-    "lender": "",
+    "lender": "LoanCare, LLC",
     "loan_amount": "",
-    "loan_date": "",
+    "loan_date": "04/18/2022",
     "trustee": "",
     "sale_date_arcgis": "",
     "tenure_years": null,
@@ -2693,7 +2754,8 @@
     "score": 8,
     "on_market": true,
     "on_market_status": "PENDING",
-    "on_market_checked_at": "2026-12-18T15:55:35Z"
+    "on_market_checked_at": "2026-12-25T18:14:05Z",
+    "notice_key": "8d901dfacc01"
   },
   {
     "type": "NOF",
@@ -2734,9 +2796,10 @@
     "stacked": false,
     "score": 8,
     "on_market": false,
-    "on_market_status": "",
-    "on_market_checked_at": "",
-    "hand_verified": true
+    "on_market_status": "SOLD",
+    "on_market_checked_at": "2026-12-25T18:12:57Z",
+    "hand_verified": true,
+    "notice_key": "c572669f8090"
   },
   {
     "type": "NOF",
@@ -2778,8 +2841,9 @@
     "score": 8,
     "on_market": false,
     "on_market_status": "SOLD",
-    "on_market_checked_at": "2026-12-18T15:55:36Z",
-    "hand_verified": true
+    "on_market_checked_at": "2026-12-25T18:14:08Z",
+    "hand_verified": true,
+    "notice_key": "b335ad6b8cc7"
   },
   {
     "type": "NOF",
@@ -2820,9 +2884,10 @@
     "stacked": false,
     "score": 8,
     "on_market": false,
-    "on_market_status": "",
-    "on_market_checked_at": "",
-    "hand_verified": true
+    "on_market_status": "SOLD",
+    "on_market_checked_at": "2026-12-25T18:13:00Z",
+    "hand_verified": true,
+    "notice_key": "34c64c7c5144"
   },
   {
     "type": "NOF",
@@ -2863,7 +2928,8 @@
     "land_value": "",
     "stacked": false,
     "score": 4,
-    "hand_verified": true
+    "hand_verified": true,
+    "notice_key": "de5b55e1d838"
   },
   {
     "type": "NOF",
@@ -2903,10 +2969,11 @@
     "land_value": "",
     "stacked": false,
     "score": 8,
-    "on_market_checked_at": "",
+    "on_market_checked_at": "2026-12-25T18:13:02Z",
     "on_market": false,
-    "on_market_status": "",
-    "hand_verified": true
+    "on_market_status": "SOLD",
+    "hand_verified": true,
+    "notice_key": "3225996dc5f4"
   },
   {
     "type": "NOF",
@@ -2947,9 +3014,10 @@
     "stacked": false,
     "score": 8,
     "on_market": false,
-    "on_market_status": "",
-    "on_market_checked_at": "",
-    "hand_verified": true
+    "on_market_status": "SOLD",
+    "on_market_checked_at": "2026-12-25T18:13:05Z",
+    "hand_verified": true,
+    "notice_key": "cf807ccc6169"
   },
   {
     "type": "NOF",
@@ -2990,9 +3058,10 @@
     "stacked": false,
     "score": 8,
     "on_market": false,
-    "on_market_status": "",
-    "on_market_checked_at": "",
-    "hand_verified": true
+    "on_market_status": "SOLD",
+    "on_market_checked_at": "2026-12-25T18:13:08Z",
+    "hand_verified": true,
+    "notice_key": "b85e0e91af1a"
   },
   {
     "type": "NOF",
@@ -3034,7 +3103,1013 @@
     "score": 8,
     "on_market": false,
     "on_market_status": "",
-    "on_market_checked_at": "",
+    "on_market_checked_at": "2026-12-25T18:13:10Z",
+    "hand_verified": true,
+    "notice_key": "a60c9e41e3bc"
+  },
+  {
+    "type": "NOF",
+    "source": "guadalupe_pdf",
+    "county": "guadalupe",
+    "owner": "Christine Renee Ray And Robert Russell Ray",
+    "address": "1361 MILLS WAY",
+    "mail_addr": "",
+    "city": "SEGUIN",
+    "zip": "78155",
+    "school_dist": "",
+    "date_filed": "",
+    "sale_date": "01/05/2027",
+    "days_until_sale": 11,
+    "run_ts": "2026-12-25T18:11:40Z",
+    "is_new": true,
+    "duplicate": false,
+    "absentee": false,
+    "flags": [
+      "NEW"
+    ],
+    "doc_number": "GDL-20270105-15e19ea2",
+    "notice_key": "15e19ea293f1",
+    "lender": "",
+    "loan_amount": "169139.00",
+    "loan_date": "09/21/2020",
+    "trustee": "",
+    "sale_date_arcgis": "",
+    "tenure_years": null,
+    "tenure_score_bonus": 0,
+    "prop_id": 175947,
+    "deed_date": "09/21/2020",
+    "last_sale_amt": "",
+    "appr_history": [],
+    "appr_trend": "",
+    "appraised_value": 198411,
+    "annual_taxes": "",
+    "land_value": "",
+    "stacked": false,
+    "score": 8,
+    "on_market": true,
+    "on_market_status": "FOR_SALE",
+    "on_market_checked_at": "2026-12-25T18:13:13Z",
     "hand_verified": true
+  },
+  {
+    "type": "NOF",
+    "source": "guadalupe_pdf",
+    "county": "guadalupe",
+    "owner": "Jorge Miguel Pena Jr",
+    "address": "614 S Saunders St",
+    "mail_addr": "",
+    "city": "SEGUIN",
+    "zip": "78155",
+    "school_dist": "",
+    "date_filed": "",
+    "sale_date": "01/05/2027",
+    "days_until_sale": 11,
+    "run_ts": "2026-12-25T18:11:40Z",
+    "is_new": true,
+    "duplicate": false,
+    "absentee": false,
+    "flags": [
+      "NEW"
+    ],
+    "doc_number": "202199022716-2",
+    "notice_key": "cc9e1c981f10",
+    "lender": "Carrington Mortgage Services, LLC",
+    "loan_amount": "188522.00",
+    "loan_date": "06/29/2021",
+    "trustee": "",
+    "sale_date_arcgis": "",
+    "tenure_years": null,
+    "tenure_score_bonus": 0,
+    "prop_id": "",
+    "deed_date": "",
+    "last_sale_amt": "",
+    "appr_history": [],
+    "appr_trend": "",
+    "appraised_value": "",
+    "annual_taxes": "",
+    "land_value": "",
+    "stacked": false,
+    "score": 8,
+    "on_market": false,
+    "on_market_status": "SOLD",
+    "on_market_checked_at": "2026-12-25T18:13:16Z",
+    "hand_verified": true
+  },
+  {
+    "type": "NOF",
+    "source": "guadalupe_pdf",
+    "county": "guadalupe",
+    "owner": "Edelmira Jalde Contreras",
+    "address": "342 Burkwood Ln",
+    "mail_addr": "",
+    "city": "CIBOLO",
+    "zip": "78108",
+    "school_dist": "",
+    "date_filed": "",
+    "sale_date": "01/05/2027",
+    "days_until_sale": 11,
+    "run_ts": "2026-12-25T18:11:40Z",
+    "is_new": true,
+    "duplicate": false,
+    "absentee": false,
+    "flags": [
+      "NEW"
+    ],
+    "doc_number": "24-02455",
+    "notice_key": "9e5c90395c8d",
+    "lender": "PennyMac Loan Services, LLC",
+    "loan_amount": "",
+    "loan_date": "12/30/2020",
+    "trustee": "",
+    "sale_date_arcgis": "",
+    "tenure_years": null,
+    "tenure_score_bonus": 0,
+    "prop_id": 43477,
+    "deed_date": "02/03/2026",
+    "last_sale_amt": "",
+    "appr_history": [],
+    "appr_trend": "",
+    "appraised_value": 206392,
+    "annual_taxes": "",
+    "land_value": "",
+    "stacked": false,
+    "score": 8,
+    "hand_verified": true,
+    "on_market": false,
+    "on_market_status": "SOLD",
+    "on_market_checked_at": "2026-12-25T18:15:57Z"
+  },
+  {
+    "type": "NOF",
+    "source": "guadalupe_pdf",
+    "county": "guadalupe",
+    "owner": "Amanda Washington",
+    "address": "5924 GERONIMO WAY",
+    "mail_addr": "",
+    "city": "SEGUIN",
+    "zip": "78155",
+    "school_dist": "",
+    "date_filed": "",
+    "sale_date": "01/05/2027",
+    "days_until_sale": 11,
+    "run_ts": "2026-12-25T18:11:40Z",
+    "is_new": true,
+    "duplicate": false,
+    "absentee": false,
+    "flags": [
+      "NEW"
+    ],
+    "doc_number": "202399003957-2",
+    "notice_key": "876cfe11a8bb",
+    "lender": "PennyMac Loan Services, LLC",
+    "loan_amount": "",
+    "loan_date": "02/16/2023",
+    "trustee": "",
+    "sale_date_arcgis": "",
+    "tenure_years": null,
+    "tenure_score_bonus": 0,
+    "prop_id": 184435,
+    "deed_date": "02/16/2023",
+    "last_sale_amt": "",
+    "appr_history": [],
+    "appr_trend": "",
+    "appraised_value": 221846,
+    "annual_taxes": "",
+    "land_value": "",
+    "stacked": false,
+    "score": 8,
+    "on_market": false,
+    "on_market_status": "OFF_MARKET",
+    "on_market_checked_at": "2026-12-25T18:13:18Z",
+    "hand_verified": true
+  },
+  {
+    "type": "NOF",
+    "source": "guadalupe_pdf",
+    "county": "guadalupe",
+    "owner": "Melissa Trevino And Robert Neira Trevino Jr",
+    "address": "3430 SABRINA ST",
+    "mail_addr": "",
+    "city": "SEGUIN",
+    "zip": "78155",
+    "school_dist": "",
+    "date_filed": "",
+    "sale_date": "01/05/2027",
+    "days_until_sale": 11,
+    "run_ts": "2026-12-25T18:11:40Z",
+    "is_new": true,
+    "duplicate": false,
+    "absentee": false,
+    "flags": [
+      "NEW"
+    ],
+    "doc_number": "202099023729",
+    "notice_key": "d7c9c62674bf",
+    "lender": "LAKEVIEW LOAN SERVICING, LLC",
+    "loan_amount": "",
+    "loan_date": "08/31/2020",
+    "trustee": "",
+    "sale_date_arcgis": "",
+    "tenure_years": null,
+    "tenure_score_bonus": 0,
+    "prop_id": 108649,
+    "deed_date": "08/31/2020",
+    "last_sale_amt": "",
+    "appr_history": [],
+    "appr_trend": "",
+    "appraised_value": 264046,
+    "annual_taxes": "",
+    "land_value": "",
+    "stacked": false,
+    "score": 8,
+    "on_market": true,
+    "on_market_status": "FOR_SALE",
+    "on_market_checked_at": "2026-12-25T18:13:21Z",
+    "hand_verified": true
+  },
+  {
+    "type": "NOF",
+    "source": "guadalupe_pdf",
+    "county": "guadalupe",
+    "owner": "Devon Jay Ruggieri",
+    "address": "122 CIBOLO TOLLE",
+    "mail_addr": "",
+    "city": "CIBOLO",
+    "zip": "78108",
+    "school_dist": "",
+    "date_filed": "",
+    "sale_date": "01/05/2027",
+    "days_until_sale": 11,
+    "run_ts": "2026-12-25T18:11:40Z",
+    "is_new": true,
+    "duplicate": false,
+    "absentee": false,
+    "flags": [
+      "NEW"
+    ],
+    "doc_number": "GDL-20270105-5ba15b89",
+    "notice_key": "5ba15b89ee52",
+    "lender": "",
+    "loan_amount": "283526.00",
+    "loan_date": "01/14/2022",
+    "trustee": "",
+    "sale_date_arcgis": "",
+    "tenure_years": null,
+    "tenure_score_bonus": 0,
+    "prop_id": 18712,
+    "deed_date": "01/14/2022",
+    "last_sale_amt": "",
+    "appr_history": [],
+    "appr_trend": "",
+    "appraised_value": 240039,
+    "annual_taxes": "",
+    "land_value": "",
+    "stacked": false,
+    "score": 8,
+    "on_market": false,
+    "on_market_status": "SOLD",
+    "on_market_checked_at": "2026-12-25T18:13:24Z",
+    "hand_verified": true
+  },
+  {
+    "type": "NOF",
+    "source": "guadalupe_pdf",
+    "county": "guadalupe",
+    "owner": "Josue Chavez And Mauro Chavez",
+    "address": "768 Mitchell Avenue",
+    "mail_addr": "",
+    "city": "SEGUIN",
+    "zip": "78155",
+    "school_dist": "",
+    "date_filed": "",
+    "sale_date": "01/05/2027",
+    "days_until_sale": 11,
+    "run_ts": "2026-12-25T18:11:40Z",
+    "is_new": true,
+    "duplicate": false,
+    "absentee": false,
+    "flags": [
+      "NEW"
+    ],
+    "doc_number": "GDL-20270105-c22f89e3",
+    "notice_key": "c22f89e32e6e",
+    "lender": "PHH MORTGAGE CORPORATION",
+    "loan_amount": "116351.00",
+    "loan_date": "04/30/2009",
+    "trustee": "",
+    "sale_date_arcgis": "",
+    "tenure_years": null,
+    "tenure_score_bonus": 0,
+    "prop_id": 134902,
+    "deed_date": "04/30/2009",
+    "last_sale_amt": "",
+    "appr_history": [],
+    "appr_trend": "",
+    "appraised_value": 177067,
+    "annual_taxes": "",
+    "land_value": "",
+    "stacked": false,
+    "score": 8,
+    "on_market": false,
+    "on_market_status": "SOLD",
+    "on_market_checked_at": "2026-12-25T18:13:26Z",
+    "hand_verified": true
+  },
+  {
+    "type": "NOF",
+    "source": "guadalupe_pdf",
+    "county": "guadalupe",
+    "owner": "Jarrod Loera",
+    "address": "426 BLUE STEM ROAD",
+    "mail_addr": "",
+    "city": "SEGUIN",
+    "zip": "78155",
+    "school_dist": "",
+    "date_filed": "",
+    "sale_date": "01/05/2027",
+    "days_until_sale": 11,
+    "run_ts": "2026-12-25T18:11:40Z",
+    "is_new": true,
+    "duplicate": false,
+    "absentee": false,
+    "flags": [
+      "NEW"
+    ],
+    "doc_number": "GDL-20270105-63c0c71e",
+    "notice_key": "63c0c71ee450",
+    "lender": "Idaho Housing and Finance Association",
+    "loan_amount": "191468.00",
+    "loan_date": "",
+    "trustee": "",
+    "sale_date_arcgis": "",
+    "tenure_years": null,
+    "tenure_score_bonus": 0,
+    "prop_id": 26755,
+    "deed_date": "12/05/2016",
+    "last_sale_amt": "",
+    "appr_history": [],
+    "appr_trend": "",
+    "appraised_value": 321597,
+    "annual_taxes": "",
+    "land_value": "",
+    "stacked": false,
+    "score": 8,
+    "on_market": false,
+    "on_market_status": "SOLD",
+    "on_market_checked_at": "2026-12-25T18:13:29Z",
+    "hand_verified": true
+  },
+  {
+    "type": "NOF",
+    "source": "guadalupe_pdf",
+    "county": "guadalupe",
+    "owner": "Antonio L Cruz, Caroline T. Cruz",
+    "address": "144 SPRINGTREE BLUFF",
+    "mail_addr": "C/O CAROLINE T CRUZ, CIBOLO, TX, 78108",
+    "city": "CIBOLO",
+    "zip": "78108",
+    "school_dist": "",
+    "date_filed": "",
+    "sale_date": "01/05/2027",
+    "days_until_sale": 11,
+    "run_ts": "2026-12-25T18:11:40Z",
+    "is_new": true,
+    "duplicate": false,
+    "absentee": false,
+    "flags": [
+      "NEW"
+    ],
+    "doc_number": "07-025663",
+    "notice_key": "f9abae076961",
+    "lender": "",
+    "loan_amount": "253434.00",
+    "loan_date": "12/07/2007",
+    "trustee": "",
+    "sale_date_arcgis": "",
+    "tenure_years": null,
+    "tenure_score_bonus": 0,
+    "prop_id": 107647,
+    "deed_date": "11/13/2006",
+    "last_sale_amt": "",
+    "appr_history": [],
+    "appr_trend": "",
+    "appraised_value": 343186,
+    "annual_taxes": "",
+    "land_value": "",
+    "stacked": false,
+    "score": 8,
+    "on_market_checked_at": "2026-12-25T18:13:32Z",
+    "hand_verified": true
+  },
+  {
+    "type": "NOF",
+    "source": "guadalupe_pdf",
+    "county": "guadalupe",
+    "owner": "John Paul Alii Colburn And Christine J Colburn",
+    "address": "324 Saddle Spur",
+    "mail_addr": "",
+    "city": "CIBOLO",
+    "zip": "78108",
+    "school_dist": "",
+    "date_filed": "",
+    "sale_date": "01/05/2027",
+    "days_until_sale": 11,
+    "run_ts": "2026-12-25T18:11:40Z",
+    "is_new": true,
+    "duplicate": false,
+    "absentee": false,
+    "flags": [
+      "NEW"
+    ],
+    "doc_number": "GDL-20270105-7500ac27",
+    "notice_key": "7500ac27ea92",
+    "lender": "",
+    "loan_amount": "239031.00",
+    "loan_date": "",
+    "trustee": "",
+    "sale_date_arcgis": "",
+    "tenure_years": null,
+    "tenure_score_bonus": 0,
+    "prop_id": 150876,
+    "deed_date": "04/09/2014",
+    "last_sale_amt": "",
+    "appr_history": [],
+    "appr_trend": "",
+    "appraised_value": 334179,
+    "annual_taxes": "",
+    "land_value": "",
+    "stacked": false,
+    "score": 8,
+    "on_market": false,
+    "on_market_status": "SOLD",
+    "on_market_checked_at": "2026-12-25T18:13:35Z",
+    "hand_verified": true
+  },
+  {
+    "type": "NOF",
+    "source": "guadalupe_pdf",
+    "county": "guadalupe",
+    "owner": "Brandon York",
+    "address": "207 RUSTIC WILLOW",
+    "mail_addr": "",
+    "city": "SELMA",
+    "zip": "78154",
+    "school_dist": "",
+    "date_filed": "",
+    "sale_date": "01/05/2027",
+    "days_until_sale": 11,
+    "run_ts": "2026-12-25T18:11:40Z",
+    "is_new": true,
+    "duplicate": false,
+    "absentee": false,
+    "flags": [
+      "NEW"
+    ],
+    "doc_number": "202199008226",
+    "notice_key": "4c8dbe63abf6",
+    "lender": "PENNYMAC LOAN SERVICES, LLC Substitute Trustee",
+    "loan_amount": "",
+    "loan_date": "",
+    "trustee": "",
+    "sale_date_arcgis": "",
+    "tenure_years": null,
+    "tenure_score_bonus": 0,
+    "prop_id": 155134,
+    "deed_date": "03/31/2016",
+    "last_sale_amt": "",
+    "appr_history": [],
+    "appr_trend": "",
+    "appraised_value": 321002,
+    "annual_taxes": "",
+    "land_value": "",
+    "stacked": false,
+    "score": 8,
+    "on_market": false,
+    "on_market_status": "OFF_MARKET",
+    "on_market_checked_at": "2026-12-25T18:13:37Z",
+    "hand_verified": true
+  },
+  {
+    "type": "NOF",
+    "source": "guadalupe_pdf",
+    "county": "guadalupe",
+    "owner": "Sabrina Zoldey And Stephen J. Zoloey Jr",
+    "address": "4069 BROOK HOLLOW DR",
+    "mail_addr": "",
+    "city": "SCHERTZ",
+    "zip": "78154",
+    "school_dist": "",
+    "date_filed": "",
+    "sale_date": "01/05/2027",
+    "days_until_sale": 11,
+    "run_ts": "2026-12-25T18:11:40Z",
+    "is_new": true,
+    "duplicate": false,
+    "absentee": false,
+    "flags": [
+      "NEW"
+    ],
+    "doc_number": "GDL-20270105-b7509c53",
+    "notice_key": "b7509c535823",
+    "lender": "",
+    "loan_amount": "255500.00",
+    "loan_date": "10/24/2022",
+    "trustee": "",
+    "sale_date_arcgis": "",
+    "tenure_years": null,
+    "tenure_score_bonus": 0,
+    "prop_id": 48495,
+    "deed_date": "08/26/2002",
+    "last_sale_amt": "",
+    "appr_history": [],
+    "appr_trend": "",
+    "appraised_value": 325892,
+    "annual_taxes": "",
+    "land_value": "",
+    "stacked": false,
+    "score": 8,
+    "on_market": false,
+    "on_market_status": "OFF_MARKET",
+    "on_market_checked_at": "2026-12-25T18:13:40Z",
+    "hand_verified": true
+  },
+  {
+    "type": "NOF",
+    "source": "guadalupe_pdf",
+    "county": "guadalupe",
+    "owner": "Rebecca Stone",
+    "address": "715 Jefferson Ave",
+    "mail_addr": "",
+    "city": "SEGUIN",
+    "zip": "78155",
+    "school_dist": "",
+    "date_filed": "",
+    "sale_date": "01/05/2027",
+    "days_until_sale": 11,
+    "run_ts": "2026-12-25T18:11:40Z",
+    "is_new": true,
+    "duplicate": false,
+    "absentee": false,
+    "flags": [
+      "NEW"
+    ],
+    "doc_number": "GDL-20270105-1b9afd06",
+    "notice_key": "1b9afd06210f",
+    "lender": "",
+    "loan_amount": "160000.00",
+    "loan_date": "08/20/2021",
+    "trustee": "",
+    "sale_date_arcgis": "",
+    "tenure_years": null,
+    "tenure_score_bonus": 0,
+    "prop_id": 46039,
+    "deed_date": "08/20/2021",
+    "last_sale_amt": "",
+    "appr_history": [],
+    "appr_trend": "",
+    "appraised_value": 62734,
+    "annual_taxes": "",
+    "land_value": "",
+    "stacked": false,
+    "score": 8,
+    "on_market": false,
+    "on_market_status": "SOLD",
+    "on_market_checked_at": "2026-12-25T18:13:43Z",
+    "hand_verified": true
+  },
+  {
+    "type": "NOF",
+    "source": "guadalupe_pdf",
+    "county": "guadalupe",
+    "owner": "Danny Lakeith Choice And Da 'Nette Ross",
+    "address": "232 ALBARELLA",
+    "mail_addr": "",
+    "city": "CIBOLO",
+    "zip": "78108",
+    "school_dist": "",
+    "date_filed": "",
+    "sale_date": "01/05/2027",
+    "days_until_sale": 11,
+    "run_ts": "2026-12-25T18:11:40Z",
+    "is_new": true,
+    "duplicate": false,
+    "absentee": false,
+    "flags": [
+      "NEW"
+    ],
+    "doc_number": "202099017066-2",
+    "notice_key": "b0888b367bf1",
+    "lender": "Guild Mortgage Company LLC",
+    "loan_amount": "",
+    "loan_date": "",
+    "trustee": "",
+    "sale_date_arcgis": "",
+    "tenure_years": null,
+    "tenure_score_bonus": 0,
+    "prop_id": 154547,
+    "deed_date": "08/05/2016",
+    "last_sale_amt": "",
+    "appr_history": [],
+    "appr_trend": "",
+    "appraised_value": 452255,
+    "annual_taxes": "",
+    "land_value": "",
+    "stacked": false,
+    "score": 8,
+    "hand_verified": true,
+    "on_market": true,
+    "on_market_status": "FOR_SALE",
+    "on_market_checked_at": "2026-12-25T18:16:00Z"
+  },
+  {
+    "type": "NOF",
+    "source": "guadalupe_pdf",
+    "county": "guadalupe",
+    "owner": "Oscar Barboza Jr And Michele R Barboza",
+    "address": "245 Texas Thistle",
+    "mail_addr": "",
+    "city": "NEW BRAUNFELS",
+    "zip": "78130",
+    "school_dist": "",
+    "date_filed": "",
+    "sale_date": "01/05/2027",
+    "days_until_sale": 11,
+    "run_ts": "2026-12-25T18:11:40Z",
+    "is_new": true,
+    "duplicate": false,
+    "absentee": false,
+    "flags": [
+      "NEW"
+    ],
+    "doc_number": "GDL-20270105-a773d397",
+    "notice_key": "a773d39763a8",
+    "lender": "Lakeview Loan Servicing, LLC",
+    "loan_amount": "",
+    "loan_date": "11/26/2019",
+    "trustee": "",
+    "sale_date_arcgis": "",
+    "tenure_years": null,
+    "tenure_score_bonus": 0,
+    "prop_id": 171163,
+    "deed_date": "02/23/2023",
+    "last_sale_amt": "",
+    "appr_history": [],
+    "appr_trend": "",
+    "appraised_value": 255138,
+    "annual_taxes": "",
+    "land_value": "",
+    "stacked": false,
+    "score": 8,
+    "hand_verified": true,
+    "on_market": false,
+    "on_market_status": "OFF_MARKET",
+    "on_market_checked_at": "2026-12-25T18:16:03Z"
+  },
+  {
+    "type": "NOF",
+    "source": "guadalupe_pdf",
+    "county": "guadalupe",
+    "owner": "Ronnel Williams",
+    "address": "828 MARBELLA",
+    "mail_addr": "",
+    "city": "CIBOLO",
+    "zip": "78108",
+    "school_dist": "",
+    "date_filed": "",
+    "sale_date": "01/05/2027",
+    "days_until_sale": 11,
+    "run_ts": "2026-12-25T18:11:40Z",
+    "is_new": true,
+    "duplicate": false,
+    "absentee": false,
+    "flags": [
+      "NEW"
+    ],
+    "doc_number": "GDL-20270105-ea939547",
+    "notice_key": "ea939547f7bc",
+    "lender": "",
+    "loan_amount": "229294.00",
+    "loan_date": "12/28/2020",
+    "trustee": "",
+    "sale_date_arcgis": "",
+    "tenure_years": null,
+    "tenure_score_bonus": 0,
+    "prop_id": 147644,
+    "deed_date": "11/30/2017",
+    "last_sale_amt": "",
+    "appr_history": [],
+    "appr_trend": "",
+    "appraised_value": 368903,
+    "annual_taxes": "",
+    "land_value": "",
+    "stacked": false,
+    "score": 8,
+    "hand_verified": true,
+    "on_market": false,
+    "on_market_status": "SOLD",
+    "on_market_checked_at": "2026-12-25T18:16:05Z"
+  },
+  {
+    "type": "NOF",
+    "source": "guadalupe_pdf",
+    "county": "guadalupe",
+    "owner": "Karen E. Stegall",
+    "address": "212 GATEWOOD FALLS",
+    "mail_addr": "",
+    "city": "CIBOLO",
+    "zip": "78108",
+    "school_dist": "",
+    "date_filed": "",
+    "sale_date": "01/05/2027",
+    "days_until_sale": 11,
+    "run_ts": "2026-12-25T18:11:40Z",
+    "is_new": true,
+    "duplicate": false,
+    "absentee": false,
+    "flags": [
+      "NEW"
+    ],
+    "doc_number": "201999021742",
+    "notice_key": "268636046cfb",
+    "lender": "",
+    "loan_amount": "245000.00",
+    "loan_date": "09/20/2019",
+    "trustee": "",
+    "sale_date_arcgis": "",
+    "tenure_years": null,
+    "tenure_score_bonus": 0,
+    "prop_id": 120654,
+    "deed_date": "09/20/2019",
+    "last_sale_amt": "",
+    "appr_history": [],
+    "appr_trend": "",
+    "appraised_value": 377437,
+    "annual_taxes": "",
+    "land_value": "",
+    "stacked": false,
+    "score": 8,
+    "hand_verified": true,
+    "on_market_checked_at": "2026-12-25T18:16:08Z"
+  },
+  {
+    "type": "NOF",
+    "source": "guadalupe_pdf",
+    "county": "guadalupe",
+    "owner": "Judy Carroll Rogers And Jamie Rogers",
+    "address": "4012 WILD BLOOM RD",
+    "mail_addr": "",
+    "city": "SEGUIN",
+    "zip": "78155",
+    "school_dist": "",
+    "date_filed": "",
+    "sale_date": "02/02/2027",
+    "days_until_sale": 39,
+    "run_ts": "2026-12-25T18:11:40Z",
+    "is_new": true,
+    "duplicate": false,
+    "absentee": false,
+    "flags": [
+      "NEW"
+    ],
+    "doc_number": "202499006277",
+    "notice_key": "cd52fd01f130",
+    "lender": "LAKEVIEW LOAN SERVICING, LLC",
+    "loan_amount": "358992.00",
+    "loan_date": "03/12/2024",
+    "trustee": "",
+    "sale_date_arcgis": "",
+    "tenure_years": null,
+    "tenure_score_bonus": 0,
+    "prop_id": 183194,
+    "deed_date": "03/11/2024",
+    "last_sale_amt": "",
+    "appr_history": [],
+    "appr_trend": "",
+    "appraised_value": 344041,
+    "annual_taxes": "",
+    "land_value": "",
+    "stacked": false,
+    "score": 8,
+    "hand_verified": true,
+    "on_market": true,
+    "on_market_status": "FOR_SALE",
+    "on_market_checked_at": "2026-12-25T18:16:11Z"
+  },
+  {
+    "type": "NOF",
+    "source": "guadalupe_pdf",
+    "county": "guadalupe",
+    "owner": "Oscar E Buonafina And Michelle Buonafina",
+    "address": "3910 SUNFIELD DR",
+    "mail_addr": "",
+    "city": "SEGUIN",
+    "zip": "78155",
+    "school_dist": "",
+    "date_filed": "",
+    "sale_date": "02/02/2027",
+    "days_until_sale": 39,
+    "run_ts": "2026-12-25T18:11:40Z",
+    "is_new": true,
+    "duplicate": false,
+    "absentee": false,
+    "flags": [
+      "NEW"
+    ],
+    "doc_number": "202299032304",
+    "notice_key": "530a0e19e41e",
+    "lender": "U.S. Bank National Association",
+    "loan_amount": "",
+    "loan_date": "10/06/2022",
+    "trustee": "",
+    "sale_date_arcgis": "",
+    "tenure_years": null,
+    "tenure_score_bonus": 0,
+    "prop_id": 177398,
+    "deed_date": "10/06/2022",
+    "last_sale_amt": "",
+    "appr_history": [],
+    "appr_trend": "",
+    "appraised_value": 288530,
+    "annual_taxes": "",
+    "land_value": "",
+    "stacked": false,
+    "score": 8,
+    "hand_verified": true,
+    "on_market": false,
+    "on_market_status": "OFF_MARKET",
+    "on_market_checked_at": "2026-12-25T18:16:14Z"
+  },
+  {
+    "type": "NOF",
+    "source": "guadalupe_pdf",
+    "county": "guadalupe",
+    "owner": "Kevin Samuelson And Priscilla Samuelson",
+    "address": "535 Lilac Shoals",
+    "mail_addr": "",
+    "city": "CIBOLO",
+    "zip": "78108",
+    "school_dist": "",
+    "date_filed": "",
+    "sale_date": "02/02/2027",
+    "days_until_sale": 39,
+    "run_ts": "2026-12-25T18:11:40Z",
+    "is_new": true,
+    "duplicate": false,
+    "absentee": false,
+    "flags": [
+      "NEW"
+    ],
+    "doc_number": "202399000362",
+    "notice_key": "9842478cf59b",
+    "lender": "Carrington Mortgage Services, LLC",
+    "loan_amount": "434145.00",
+    "loan_date": "12/22/2022",
+    "trustee": "",
+    "sale_date_arcgis": "",
+    "tenure_years": null,
+    "tenure_score_bonus": 0,
+    "prop_id": 181803,
+    "deed_date": "12/22/2022",
+    "last_sale_amt": "",
+    "appr_history": [],
+    "appr_trend": "",
+    "appraised_value": 445919,
+    "annual_taxes": "",
+    "land_value": "",
+    "stacked": false,
+    "score": 8,
+    "hand_verified": true,
+    "on_market_checked_at": "2026-12-25T18:16:18Z"
+  },
+  {
+    "type": "NOF",
+    "source": "guadalupe_pdf",
+    "county": "guadalupe",
+    "owner": "Courtney S Gerald And Luis Carlos Ofray",
+    "address": "4668 GREY SOTOL WAY",
+    "mail_addr": "",
+    "city": "SCHERTZ",
+    "zip": "78108",
+    "school_dist": "",
+    "date_filed": "",
+    "sale_date": "02/02/2027",
+    "days_until_sale": 39,
+    "run_ts": "2026-12-25T18:11:40Z",
+    "is_new": true,
+    "duplicate": false,
+    "absentee": false,
+    "flags": [
+      "NEW"
+    ],
+    "doc_number": "GDL-20270202-fe8f0c20",
+    "notice_key": "fe8f0c207a50",
+    "lender": "",
+    "loan_amount": "352034.00",
+    "loan_date": "01/12/2021",
+    "trustee": "",
+    "sale_date_arcgis": "",
+    "tenure_years": null,
+    "tenure_score_bonus": 0,
+    "prop_id": 168178,
+    "deed_date": "04/22/2020",
+    "last_sale_amt": "",
+    "appr_history": [],
+    "appr_trend": "",
+    "appraised_value": 415073,
+    "annual_taxes": "",
+    "land_value": "",
+    "stacked": false,
+    "score": 8,
+    "hand_verified": true,
+    "on_market": false,
+    "on_market_status": "OFF_MARKET",
+    "on_market_checked_at": "2026-12-25T18:16:20Z"
+  },
+  {
+    "type": "NOF",
+    "source": "guadalupe_pdf",
+    "county": "guadalupe",
+    "owner": "Elizabeth Nation",
+    "address": "314 RIDGE DR",
+    "mail_addr": "",
+    "city": "SAN MARCOS",
+    "zip": "78666",
+    "school_dist": "",
+    "date_filed": "",
+    "sale_date": "02/02/2027",
+    "days_until_sale": 39,
+    "run_ts": "2026-12-25T18:11:40Z",
+    "is_new": true,
+    "duplicate": false,
+    "absentee": false,
+    "flags": [
+      "NEW"
+    ],
+    "doc_number": "GDL-20270202-0a4914dc",
+    "notice_key": "0a4914dc20bc",
+    "lender": "TH MSR HOLDINGS LLC",
+    "loan_amount": "190475.00",
+    "loan_date": "11/15/2019",
+    "trustee": "",
+    "sale_date_arcgis": "",
+    "tenure_years": null,
+    "tenure_score_bonus": 0,
+    "prop_id": 15760,
+    "deed_date": "11/15/2019",
+    "last_sale_amt": "",
+    "appr_history": [],
+    "appr_trend": "",
+    "appraised_value": 409819,
+    "annual_taxes": "",
+    "land_value": "",
+    "stacked": false,
+    "score": 8,
+    "enrich_source": "GCAD:address (owner from roll)",
+    "hand_verified": true,
+    "on_market_checked_at": "2026-12-25T18:16:23Z"
+  },
+  {
+    "type": "NOF",
+    "source": "guadalupe_pdf",
+    "county": "guadalupe",
+    "owner": "Ester R. Martinez And Joe B. Martinez",
+    "address": "3553 Irish Creek Rd",
+    "mail_addr": "",
+    "city": "SCHERTZ",
+    "zip": "78154",
+    "school_dist": "",
+    "date_filed": "",
+    "sale_date": "03/02/2027",
+    "days_until_sale": 67,
+    "run_ts": "2026-12-25T18:11:40Z",
+    "is_new": true,
+    "duplicate": false,
+    "absentee": false,
+    "flags": [
+      "NEW"
+    ],
+    "doc_number": "GDL-20270302-727080f6",
+    "notice_key": "727080f68234",
+    "lender": "Wells Fargo Bank, N.A",
+    "loan_amount": "246842.00",
+    "loan_date": "12/07/2010",
+    "trustee": "",
+    "sale_date_arcgis": "",
+    "tenure_years": null,
+    "tenure_score_bonus": 0,
+    "prop_id": 133925,
+    "deed_date": "12/07/2010",
+    "last_sale_amt": "",
+    "appr_history": [],
+    "appr_trend": "",
+    "appraised_value": 397639,
+    "annual_taxes": "",
+    "land_value": "",
+    "stacked": false,
+    "score": 8,
+    "hand_verified": true,
+    "on_market": false,
+    "on_market_status": "OFF_MARKET",
+    "on_market_checked_at": "2026-12-25T18:16:26Z"
   }
 ]

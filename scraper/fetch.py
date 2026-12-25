@@ -26,6 +26,7 @@ silently dropped, matching the Dallas/Bexar convention.
 Usage:
   python scraper/fetch.py
 """
+import hashlib
 import json
 import logging
 import re
@@ -37,6 +38,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 import pdfplumber
+from PIL import ImageChops
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s")
 log = logging.getLogger(__name__)
@@ -69,56 +71,10 @@ GCAD_PARCELS_URL = (
     "GuadalupeCADWebService/FeatureServer/0/query"
 )
 
-CITY_RE = r"(NEW\s+BRAUNFELS|SAN\s+ANTONIO|SEGUIN|CIBOLO|SCHERTZ|SELMA|MARION|MCQUEENEY|KINGSBURY|ZUEHL)"
+CITY_RE = r"(NEW\s+BRAUNFELS|SAN\s+ANTONIO|SAN\s+MARCOS|UNIVERSAL\s+CITY|CONVERSE|NEW\s+BERLIN|GERONIMO|STAPLES|LULING|NIXON|SEGUIN|CIBOLO|SCHERTZ|SELMA|MARION|MCQUEENEY|KINGSBURY|ZUEHL)"
 
-ADDR_LABEL_RE = re.compile(
-    r"(?:Commonly\s+known\s+as:?|Property\s+Address(?:/Mailing\s+Address)?:?)\s*"
-    r"([0-9][^\n]{3,60}?)[.,]?\s*" + CITY_RE + r"\.?,?\s*(?:TX|TEXAS)\.?\s*(\d{5})",
-    re.IGNORECASE,
-)
-# same label but address-only on its own line, city/zip missing (rare -- look only at the
-# very next non-blank line for a bare "CITY, TX ZIP", never search the whole block (that
-# grabbed unrelated addresses from elsewhere in the notice))
-ADDR_LABEL_NOCITY_RE = re.compile(
-    r"(?:Commonly\s+known\s+as:?|Property\s+Address(?:/Mailing\s+Address)?:?)\s*([0-9][^\n,.]{3,60})\n+\s*"
-    + CITY_RE + r",?\s*TX\.?\s*(\d{5})",
-    re.IGNORECASE,
-)
-HEADER_ADDR_RE = re.compile(
-    r"^\s*(\d[0-9A-Za-z .'#-]{3,40}?)(?:\s+\d{8,}\b)?\.?\s+" + CITY_RE + r",?\s*TX\.?\s*(\d{5})\s*$",
-    re.MULTILINE | re.IGNORECASE,
-)
-SALE_DATE_RE = re.compile(r"Date\s+of\s+Sale:\s*(\d{1,2})/(\d{1,2})/(\d{4})|Date:\s*([A-Za-z]+ \d{1,2},\s*\d{4})")
-LOAN_AMT_RE = re.compile(r"original\s+principal\s+amount\s+of\s+\$([0-9,]+\.\d{2})", re.IGNORECASE)
 INSTRUMENT_RE = re.compile(r"(?:INSTRUMENT\s+NO\.?|Instrument\s+No:?)\s*([A-Z0-9-]{6,20})", re.IGNORECASE)
 FILE_NO_RE = re.compile(r"File\s+No\.?:?\s*([A-Z0-9-]{5,20})", re.IGNORECASE)
-
-GRANTOR_A_RE = re.compile(r"with\s+([A-Z][A-Z0-9 ,.&'\-]{3,90}?),?\s+grantor\(s\)", re.IGNORECASE)
-GRANTOR_B_RE = re.compile(r"Grantor\(s\)/Mortgagor\(s\):\s*\n?([A-Z][A-Za-z0-9 ,.&'\-\n]{3,90}?)\n\s*(?:Original\s+Beneficiary|Recorded\s+in)", re.IGNORECASE)
-# 2026-09-22: a third template -- confirmed live on doc 202199004170 (Carlton
-# Ray Creasy) -- uses a "Trustor(s): NAME, Original Beneficiary: ..." table
-# label instead of "with X, grantor(s)" or "Grantor(s)/Mortgagor(s): X".
-GRANTOR_C_RE = re.compile(r"Trustor\(s\):\s*([A-Z][A-Za-z0-9 ,.&'\-]{3,90}?),?\s*Original", re.IGNORECASE)
-
-MORTGAGEE_A_RE = re.compile(r"([A-Z][A-Za-z0-9 ,.&'\-]{3,80}?)\s+is\s+the\s+current\s+mortgagee", re.IGNORECASE)
-MORTGAGEE_B_RE = re.compile(r"Current\s+Beneficiary/Mortgagee:\s*\n?([A-Za-z][A-Za-z0-9 ,.&'\-\n]{3,90}?)\n\s*(?:Recorded\s+in|Mortgage\s+Servicer)", re.IGNORECASE)
-
-# 2026-10-01: GCAD enrichment -- most notices give a platted "LOT X, BLOCK Y,
-# [SUBDIVISION NAME]" legal description even when no street address appears
-# anywhere else in the notice (confirmed live against real cached PDFs:
-# "LOT 89, BLOCK 8, LAUBACH SUBDIVISION UNIT 4A...", "LOT 2, BLOCK 10, OF
-# HANNAH HEIGHTS SUBDIVISION, UNIT 6..."). Guadalupe CAD's own parcel
-# database stores tract_or_lot/block as separate plain fields (e.g. "907"/
-# "3"), so lot+block is enough to look the parcel up directly -- see
-# enrich_from_gcad() below. Doesn't catch metes-and-bounds-only
-# descriptions (acreage parcels with no lot/block at all) -- those stay
-# NO ADDRESS for now, same as before.
-LOT_BLOCK_RE = re.compile(
-    r"LOT\s+([0-9A-Z]{1,6}),?\s+BLOCK\s+([0-9A-Za-z]{1,6}),?\s+(?:OF\s+)?"
-    r"([A-Z][A-Za-z0-9 .'&-]{2,60}?)(?:,?\s+UNIT\s+[0-9A-Za-z]+)?\s*,?\s*"
-    r"(?:A(?:N)?\s+)?(?:SUBDIVISION|ADDITION)",
-    re.IGNORECASE,
-)
 
 NOTICE_START_RE = re.compile(r"NOTICE\s+OF\s+(?:\[?SUBSTITUTE\]?\s*)?TRUSTEE'?S?\s+SALE|NOTICE\s+OF\s+FORECLOSURE\s+SALE", re.IGNORECASE)
 # The county clerk stamps every notice, on filing, with its own standalone
@@ -167,35 +123,67 @@ def download_pdf(sale_date):
     return None, None
 
 
+# 2026-12-25: the clerk's control number often OCRs as junk ("0006~0", "00 os21"),
+# which merged several notices into one block and mixed their owners and amounts.
+# The purple "POSTED" stamp on each notice's first page is read from the page
+# image instead: first pages measure 200+ purple pixels at 40 dpi, others under 15.
+STAMP_MIN_PIXELS = 60
+
+
+def is_stamped(image):
+    """True when a rendered page carries the clerk's purple POSTED stamp."""
+    r, g, b = image.convert("RGB").split()
+    blue = ImageChops.subtract(b, g).point(lambda v: 255 if v > 45 else 0)
+    red = ImageChops.subtract(r, g).point(lambda v: 255 if v > 8 else 0)
+    return ImageChops.multiply(blue, red).histogram()[255] >= STAMP_MIN_PIXELS
+
+
 def extract_text(pdf_bytes):
+    """(page_texts, stamped_flags) for one compiled notice PDF."""
     import io
-    pages = []
+    pages, stamped = [], []
     with pdfplumber.open(io.BytesIO(pdf_bytes)) as pdf:
         for page in pdf.pages:
             pages.append(page.extract_text() or "")
-    return pages
+            try:
+                stamped.append(is_stamped(page.to_image(resolution=40).original))
+            except Exception as e:
+                log.warning(f"  stamp check failed on page {len(pages)}: {e}")
+                stamped.append(False)
+    return pages, stamped
 
 
-def split_notices(pages):
-    """Join pages with a marker, then split into per-notice blocks on the
-    county clerk's own standalone 6-digit control number -- see
-    CONTROL_NUM_RE's comment for why this beats splitting on the "NOTICE
-    OF ... SALE" title text (repeated as a running header on some
-    multi-page notices).
+def split_notices(pages, stamped=None):
+    """One text block per notice. A notice starts on a page with the POSTED
+    stamp, or with a readable control number in its first lines. Falls back to
+    the control number / title text for a PDF with no colored stamps at all.
     """
+    if stamped and any(stamped):
+        starts = []
+        for i, text in enumerate(pages):
+            top = [ln.strip() for ln in text.split("\n") if ln.strip()][:3]
+            if stamped[i] or any(CONTROL_NUM_RE.fullmatch(ln) for ln in top):
+                starts.append(i)
+        starts[0] = 0
+        ends = starts[1:] + [len(pages)]
+        return ["\n---PAGEBREAK---\n".join(pages[s:e]) for s, e in zip(starts, ends)]
+
     full = "\n---PAGEBREAK---\n".join(pages)
     starts = [m.start() for m in CONTROL_NUM_RE.finditer(full)]
     if not starts:
-        # fall back to title-text splitting for a PDF format with no
-        # control-number stamps at all
         starts = [m.start() for m in NOTICE_START_RE.finditer(full)]
         if not starts:
             return []
-    blocks = []
-    for i, s in enumerate(starts):
-        end = starts[i + 1] if i + 1 < len(starts) else len(full)
-        blocks.append(full[s:end])
-    return blocks
+    ends = starts[1:] + [len(full)]
+    return [full[s:e] for s, e in zip(starts, ends)]
+
+
+# ── Field extraction (rewritten 2026-12-25) ──────────────────────────────────
+# Every rule below comes from a layout seen in the county's Jan-Mar 2027 PDFs.
+# When a value cannot be read with confidence it is left blank.
+
+def flatten(block):
+    return re.sub(r"\s+", " ", block.replace("---PAGEBREAK---", " ")).strip()
 
 
 def clean_city(raw):
@@ -203,99 +191,284 @@ def clean_city(raw):
 
 
 def clean_street(raw):
-    """Barcode/tracking noise (long digit runs, sometimes with an OCR'd
-    stray letter breaking it up, e.g. '000000 I 0860716') sometimes rides
-    along after the real street text on the header-line match path. Cut
-    the string at the first token that's mostly digits and 5+ chars."""
+    """Drop loan-number / barcode noise that can follow the street text."""
     s = re.sub(r"\s+", " ", raw).strip().rstrip(".,")
-    tokens = s.split(" ")
     out = []
-    for t in tokens:
+    for t in s.split(" "):
         digits = sum(ch.isdigit() for ch in t)
-        if len(t) >= 5 and digits >= len(t) - 1:
+        if out and len(t) >= 5 and digits >= len(t) - 1:
             break
         out.append(t)
     return " ".join(out).strip().rstrip(".,") or s
 
 
+_STREET = r"(\d{1,6}\s+[A-Za-z][A-Za-z0-9 .'&#-]{2,45}?)"
+_CITY_ZIP = r"[.,]?\s*" + CITY_RE + r"[.,]?\s*(?:TX|TEXAS)\.?,?\s*(\d{5})"
+ADDR_LABEL_RE = re.compile(
+    r"(?:Commonly\s+known\s+as|(?:Property|Reported)\s+Address(?:\s*/\s*Mailing\s+Address)?)\s*[:;]?\s*"
+    + _STREET + _CITY_ZIP, re.IGNORECASE)
+# A bare "123 Name St, CITY, TX 78155" line: the header of many notices, or the "// ADDRESS" page footer.
+ADDR_LINE_RE = re.compile(r"^\W*(?:[\w-]+\s*//\s*)?" + _STREET + _CITY_ZIP, re.IGNORECASE | re.MULTILINE)
+# Courthouse, trustee and servicer offices that appear in notices but are never the property.
+_OFFICE_RE = re.compile(r"COURT\s+ST|BLANCO\s+R|IH[\s-]*10|CONGRESS|DALLAS\s+P|CYPRESS\s+WATERS|SUITE|\bSTE\b|\bPMB\b", re.IGNORECASE)
+
+
+ZIP_CITY = {"78155": "SEGUIN", "78108": "CIBOLO", "78154": "SCHERTZ", "78124": "MARION",
+            "78130": "NEW BRAUNFELS", "78666": "SAN MARCOS"}
+
+
 def extract_address(block):
-    m = ADDR_LABEL_RE.search(block)
-    if m:
-        return clean_street(m.group(1)), clean_city(m.group(2)), m.group(3), "label"
-
-    m = HEADER_ADDR_RE.search(block)
-    if m:
-        return clean_street(m.group(1)), clean_city(m.group(2)), m.group(3), "header"
-
-    m = ADDR_LABEL_NOCITY_RE.search(block)
-    if m:
-        return clean_street(m.group(1)), clean_city(m.group(2)), m.group(3), "label_nextline"
-
+    flat = flatten(block)
+    for m in ADDR_LABEL_RE.finditer(flat):
+        if not _OFFICE_RE.search(m.group(1)):
+            return clean_street(m.group(1)), clean_city(m.group(2)), m.group(3), "label"
+    m = re.search(r"(?:Property|Reported)\s+Address\s*[:;]?\s*" + _STREET + r"[.,]\s*[A-Za-z!]{3,}[.,]?\s*TX\.?\s*(\d{5})",
+                  flat, re.IGNORECASE)
+    if m and m.group(2) in ZIP_CITY and not _OFFICE_RE.search(m.group(1)):
+        return clean_street(m.group(1)), ZIP_CITY[m.group(2)], m.group(2), "label_zip"
+    lines = block.split("\n")
+    for part in ("\n".join(lines[:20]), "\n".join(ln for ln in lines if "//" in ln)):
+        for m in ADDR_LINE_RE.finditer(part):
+            if not _OFFICE_RE.search(m.group(0)):
+                return clean_street(m.group(1)), clean_city(m.group(2)), m.group(3), "line"
     return "", "", "", "none"
 
 
+_OWNER_PATTERNS = [
+    r"ORIGINAL MORTGAGOR\s*:\s*(.+?)\s*(?:ORIGINAL MORTGAGEE|MORTGAGE SERV)",
+    r"Original Mortgagor\s*/\s*Grantor\s*[:;]\s*(.+?)\s*(?:foreclosure of|Original Beneficiary|Current)",
+    r"executed by (.{3,120}?),? and payable",
+    r"Grantor\(s\)\s*/\s*Mortg\w*(?:\(s\))?\s*:\s*(.+?)\s*(?:LEGAL DESCRIPTION|Original |PROPERTY)",
+    r"Grantor\(s\)\s*:\s*(.+?)\s*(?:Original (?:Trustee|Mortgag|Benefic)|Current|Recording|Trustee\s*:)",
+    r"Grantor ?\(?s\)?\s+(.{3,90}?)\s+Deed of Trust Date",
+    r"Trustor\(s\)\s*:\s*(.+?)\s*Original",
+    r"\bwith (.{3,120}?),? (?:\()?grantor\(s\)",
+    r"\bwith (.{3,120}?),? as Grantor\(s\)",
+    r"WHEREAS, on [\d/]+,? (.+?),? as Grantor",
+    r"WHEREAS, (.{3,120}?) delivered that one certain Deed of Trust",
+    r"(?:Deed of Trust|Trust or Contract Lien) executed by (.{3,120}?)(?:,? securing|,? secures|,? securi|,? provides|,? to secure)",
+    r"executed by (.{3,100}?),? (?:provides|securing|secures|to secure)",
+    r"executed by ([A-Z][A-Z .,'&-]{5,100}?) \d\. ",
+    r"\bGrantor\s*:\s*(.+?)\s*(?:Trustee|Lender|Substitute|Recorded|of Guadalupe|Secures)",
+    r"Borrower\s*:?\s+([A-Z][A-Z .'-]{5,60}?) became indebted",
+    r", ([A-Z][A-Z .'-]{5,60}?) \(\"Borrower\"\) became",
+    r"WHEREAS, ([A-Z][A-Z .'-]{5,60}?) \(\"Borrower\"\)",
+]
+
+_DESCRIPTORS = [
+    r"\bwho acquired\b.*$", r",?\s*\bjoined\b.*$", r",?\s*\bas\b.*$",
+    r",?\s*\bsolely\b.*$",
+    r",?\s*\b(?:a )?(?:husband and wife|wife and husband|wife and wife|married to each other|married couple)\b",
+    r",?\s*\b(?:an? )?(?:un)?(?:married|single)\s+(?:man|woman|person)\b",
+    r",?\s*\bunmarried\b", r",\s*(?:wife|husband)\b",
+]
+
+
+def clean_owner(raw):
+    s = re.sub(r"\s+", " ", raw or "").strip()
+    s = re.sub(r"\([^)]*\)", "", s)                     # ("Borrower")
+    s = re.sub(r"(?<=[A-Z])1(?=[A-Z])", "I", s)          # OCR: YZAGU1RRE
+    s = re.sub(r"(?<=[A-KM-Z])l(?=[A-Z])", "I", s)       # OCR: MlCHELLE
+    s = re.sub(r"^(?:o?puty|oeputy|deputy)\s+", "", s, flags=re.IGNORECASE)   # clerk stamp bleed
+    s = re.sub(r"^(?:[A-Z][a-z]+ \d{1,2}, ?\d{4}|[\dIl ]{1,3}/\s?\d{1,2}/\d{4})\s+", "", s)
+    for pat in _DESCRIPTORS:
+        s = re.sub(pat, "", s, flags=re.IGNORECASE)
+    s = re.sub(r"\s*;\s*", " and ", s)
+    s = re.sub(r"\s+", " ", s).strip(" ,.&")
+    s = re.sub(r"\s+and$", "", s, flags=re.IGNORECASE).strip(" ,.")
+    if not (5 <= len(s) <= 80) or re.search(r"\d", s) or len(s.split()) < 2:
+        return ""
+    if re.search(r"mortgag|trustee|deed|property|county|lender|beneficiary|\bnote\b|grantor|borrower", s, re.IGNORECASE):
+        return ""
+    return s
+
+
+def _owner_two_column(block):
+    """"Deed of Trust Date: Grantor(s)/Mortgagor(s):" forms: the names run from the date line down to
+    the beneficiary heading."""
+    lines = [ln.strip() for ln in block.split("\n")]
+    for i, ln in enumerate(lines):
+        if re.search(r"Gra\w{1,3}or\(s\s*\)\s*/\s*Mortgagor\(s\)", ln, re.IGNORECASE):
+            names = []
+            for nxt in lines[i + 1:i + 5]:
+                if re.search(r"Beneficiary|Mortgagee|LEGAL", nxt, re.IGNORECASE):
+                    break
+                names.append(nxt)
+            joined = " ".join(names)
+            m = re.match(r"^[\dIl ]{1,3}/\s?\d{1,2}\s?/\d{4}\s+(.+)$", joined)
+            if m:
+                return clean_owner(m.group(1))
+    return ""
+
+
 def extract_owner(block):
-    m = GRANTOR_A_RE.search(block)
-    if m:
-        return re.sub(r"\s+", " ", m.group(1)).strip().rstrip(",")
-    m = GRANTOR_B_RE.search(block)
-    if m:
-        return re.sub(r"\s+", " ", m.group(1)).strip().rstrip(",")
-    m = GRANTOR_C_RE.search(block)
-    if m:
-        return re.sub(r"\s+", " ", m.group(1)).strip().rstrip(",")
+    owner = _owner_two_column(block)
+    if owner:
+        return owner
+    flat = flatten(block)
+    for pat in _OWNER_PATTERNS:
+        for m in re.finditer(pat, flat, re.IGNORECASE):
+            owner = clean_owner(m.group(1))
+            if owner:
+                return owner
     return ""
 
 
 def extract_lender(block):
-    m = MORTGAGEE_B_RE.search(block)
-    if m:
-        return re.sub(r"\s+", " ", m.group(1)).strip().rstrip(",")
-    m = MORTGAGEE_A_RE.search(block)
-    if m:
-        return re.sub(r"\s+", " ", m.group(1)).strip().rstrip(",")
+    flat = flatten(block)
+    patterns = [
+        r"([A-Z][A-Za-z0-9 ,.&'-]{3,70}?),? is (?:the )?current mortgagee",
+        r"Current Mortgagee\s*:\s*(.+?)\s*(?:Mortgage Servicer|Recording|Property|$)",
+        r"([A-Z][A-Za-z0-9 ,.&'-]{3,60}?) is representing the Current",
+        r"MORTGAGE SERVICER\s*:\s*(.+?)\s*(?:DEED OF TRUST|Mortgage Servicer|Address|Property)",
+        r"payable to the order of (?!Lender)([A-Z][A-Za-z0-9 ,.&'-]{3,60}?(?:LLC|Inc\.?|Bank|Corporation|N\.A\.))",
+    ]
+    for pat in patterns:
+        for m in re.finditer(pat, flat, re.IGNORECASE):
+            s = re.split(r"(?<=[a-z]{2})\. ", m.group(1))[-1].strip(" ,.")
+            company = re.match(r"(.*?\b(?:LLC|Inc|N\.A\.|Corporation|Company|Association|Bank))\b", s, re.IGNORECASE)
+            s = re.sub(r"^A\s+(?=[A-Z]{2,4}\s)", "", company.group(1) if company else s)
+            if 3 < len(s) <= 70 and not re.search(r"\d|executed|\bnote\b|blvd|whose|obligation|the sale|mortgage servicer|or less|if not",
+                                                 s, re.IGNORECASE):
+                return s
     return ""
 
 
+# "$" often OCRs as "5" and "1" as "I", so amounts are normalized before parsing.
+_AMT = r"(?:\(\s*)?(?:US\s*)?[$§]\s*([\dIl][\dIl, ]{2,12}\.\s?\d{2})"
+_LOAN_PATTERNS = [
+    r"original pr[il1]ncipal (?:\w{3,8} )?[^$§]{0,8}" + _AMT,
+    r"original principal (?:amount|sum) of [A-Z0-9/ -]{10,120}?\(\s*(?:US\s*)?[$§]\s*([\d,]+\.\d{2})",
+    r"Original Principal(?: Amount)?\s*:?\s*" + _AMT,
+    r"original amount\s*(?:of)?\s*" + _AMT,
+    r"principal amount\s*(?::\s*o\s*f|of)?\s*" + _AMT,
+    r"Note dated [^$]{3,40}? in the amount of\s*" + _AMT,
+    r"Deed of Trust Dated:[^$]{3,40}?Amount:\s*" + _AMT,
+    r"principal amount of 5(\d{3},\d{3}\.\d{2})",
+]
+
+
+def extract_loan_amount(block):
+    flat = flatten(block)
+    for pat in _LOAN_PATTERNS:
+        m = re.search(pat, flat, re.IGNORECASE)
+        if not m:
+            continue
+        raw = re.sub(r"[ ,]", "", m.group(1)).replace("I", "1").replace("l", "1")
+        try:
+            value = float(raw)
+        except ValueError:
+            continue
+        if 1000 <= value <= 5000000:
+            return f"{value:.2f}"
+    return ""
+
+
+_DATE = r"([A-Za-z]{3,9}\.? ?\d{1,2}, ?\d{4}|\d{1,2}/\d{1,2}/\d{4})"
+_DATE_PATTERNS = [
+    r"Grantor\(s\s*\)\s*/\s*Mortgagor\(s\):?\s*" + _DATE,
+    r"Deed of Trust or Contract Lien dated " + _DATE,
+    r"Deed of Trust (?:is )?dated:? " + _DATE,
+    r"DEED OF TRUST DATED " + _DATE,
+    r"Deed of Trust Date:? " + _DATE,
+    r"Deed of Trust Dated:? " + _DATE,
+    r"Date:\s*" + _DATE + r"\s*Grantor",
+    r"WHEREAS, on " + _DATE,
+    r"Deed of Trust (?:\(\"Deed of Trust\"\): )?Dated: " + _DATE,
+]
+
+
+def extract_loan_date(block):
+    flat = flatten(block)
+    for pat in _DATE_PATTERNS:
+        m = re.search(pat, flat, re.IGNORECASE)
+        if not m:
+            continue
+        s = re.sub(r"\s+", " ", m.group(1).replace(".", "")).strip()
+        s = re.sub(r",(?=\d)", ", ", s)
+        for fmt in ("%m/%d/%Y", "%B %d, %Y", "%b %d, %Y"):
+            try:
+                d = datetime.strptime(s, fmt)
+            except ValueError:
+                continue
+            if 1980 <= d.year <= TODAY_CT.year:
+                return d.strftime("%m/%d/%Y")
+    return ""
+
+
+_LOT_BLOCK_RES = [
+    re.compile(r"\bLOT\s+([0-9A-Z]{1,5}),?\s+(?:IN\s+)?BLOCK\s+([0-9A-Za-z]{1,4})\s*[,.]?\s+(.{3,90})", re.IGNORECASE),
+]
+_SUBDIV_END_RE = re.compile(
+    r"\s*(?:,|\.\s|\(|\bACCORDING\b|\bSUBD\w*|\bSUBDM\w*|\bADDITION\b|\bAN ADDITION\b|\bA SUBD|\bSITUATED\b|"
+    r"\bIN THE\b|\bIN GUADALUPE\b|\bCITY OF\b|\bGUADALUPE\b|\bPUD\b|\bP\.U\.D|\bUNIT\b|\bPHASE|\bSECTION\b|\bNO\.\s)",
+    re.IGNORECASE)
+_UNIT_RE = re.compile(r"\b(?:UNIT|PHASES?|SECTION|NO\.)\s*[-#]?\s*([0-9A-Z]{1,3}(?:-[0-9A-Z]{1,3})?)\b", re.IGNORECASE)
+
+
+_NUMBER_WORDS = {"ONE": "1", "TWO": "2", "THREE": "3", "FOUR": "4", "FIVE": "5", "SIX": "6",
+                 "SEVEN": "7", "EIGHT": "8", "NINE": "9", "TEN": "10",
+                 "I": "1", "II": "2", "III": "3", "IV": "4", "V": "5", "VI": "6"}
+
+
+def norm_unit(u):
+    """'1B', 'IB', '-E3', '3-A', 'TWO' and 'II' compare as 1B, 1B, E3, 3A, 2 and 2."""
+    u = re.sub(r"[^0-9A-Z]", "", (u or "").upper())
+    u = _NUMBER_WORDS.get(u, u)
+    if re.fullmatch(r"I[A-Z]?", u):
+        u = "1" + u[1:]
+    return u.lstrip("0")
+
+
 def extract_legal_lot_block(block):
-    """(lot, block_num, subdivision_name_sig) or (None, None, None).
-    subdivision_name_sig is normalized (upper, collapsed whitespace, no
-    trailing punctuation) -- used to disambiguate when a GCAD lot+block
-    query returns more than one candidate (same lot/block numbers reused
-    in a different subdivision elsewhere in the county)."""
-    m = LOT_BLOCK_RE.search(block)
-    if not m:
-        return None, None, None
-    lot = m.group(1).strip().upper()
-    blk = m.group(2).strip().upper()
-    # "BLOCK l" -- a lowercase L misread for "1" on at least one real
-    # notice (confirmed: "LOT 1, BLOCK l, OF LILY SPRINGS, UNIT 2").
-    if blk == "L":
-        blk = "1"
-    subdiv_sig = re.sub(r"\s+", " ", m.group(3)).strip().rstrip(",.")
-    return lot, blk, subdiv_sig
+    """(lot, block, subdivision, unit) from the platted legal description, or (None,)*4."""
+    flat = flatten(block)
+    for rx in _LOT_BLOCK_RES:
+        for m in rx.finditer(flat):
+            lot, blk, rest = m.group(1).upper(), m.group(2).upper(), m.group(3)
+            if blk == "L":
+                blk = "1"
+            rest = re.sub(r"^(?:OF\s+)?(?:(?:THE\s+)?(?:FINAL|AMENDING)\s+PLAT\s+OF\s+)?(?:THE\s+)?", "", rest, flags=re.IGNORECASE)
+            end = _SUBDIV_END_RE.search(rest)
+            name = (rest[:end.start()] if end else rest[:50]).strip(" -,.")
+            if re.match(r"(?:OF\s+)?(?:NEW )?CITY BLOCK", name, re.IGNORECASE) or len(name) < 3:
+                continue
+            unit = _UNIT_RE.search(rest[:90])
+            return lot, blk, name, (unit.group(1) if unit else "")
+    return None, None, None, None
+
+
+def notice_key(block):
+    """Fingerprint of a notice's own opening text: the same PDF pages give the same key on every
+    run, even for scans too poor to read."""
+    return hashlib.sha1(re.sub(r"[^A-Z0-9]", "", block.upper())[:1500].encode()).hexdigest()[:12]
 
 
 def extract_doc_number(block, sale_date, idx):
     m = INSTRUMENT_RE.search(block)
-    if m:
+    if m and re.search(r"\d{4}", m.group(1)):
         return m.group(1)
     m = FILE_NO_RE.search(block)
-    if m:
+    if m and re.search(r"\d{4}", m.group(1)):
         return m.group(1)
-    return f"GDL-{sale_date.strftime('%Y%m%d')}-{idx:03d}"
+    # Built from the notice's own text, not its position, so the id does not shift
+    # when the county adds notices to the same PDF.
+    return f"GDL-{sale_date.strftime('%Y%m%d')}-{notice_key(block)[:8]}"
 
 
 def build_record(block, sale_date, idx):
     street, city, zip_, addr_source = extract_address(block)
     owner = extract_owner(block)
     lender = extract_lender(block)
-    loan_m = LOAN_AMT_RE.search(block)
-    loan_amount = loan_m.group(1).replace(",", "") if loan_m else ""
+    loan_amount = extract_loan_amount(block)
     doc_number = extract_doc_number(block, sale_date, idx)
-    legal_lot, legal_block, legal_subdiv = extract_legal_lot_block(block)
+    legal_lot, legal_block, legal_subdiv, legal_unit = extract_legal_lot_block(block)
+
+    hint = re.search(r"CITY OF " + CITY_RE, flatten(block), re.IGNORECASE)
 
     flags = ["NEW"]
+    if not street and not owner:
+        flags.append("UNREADABLE SCAN - CHECK THE PDF")
     if not street:
         flags.append("NO ADDRESS - LEGAL DESC ONLY")
     if not owner:
@@ -322,9 +495,10 @@ def build_record(block, sale_date, idx):
         "absentee": False,
         "flags": flags,
         "doc_number": doc_number,
+        "notice_key": notice_key(block),
         "lender": lender,
         "loan_amount": loan_amount,
-        "loan_date": "",
+        "loan_date": extract_loan_date(block),
         "trustee": "",
         "sale_date_arcgis": "",
         "tenure_years": None,
@@ -343,42 +517,59 @@ def build_record(block, sale_date, idx):
         "_legal_lot": legal_lot,  # internal, stripped before commit -- see enrich_from_gcad()
         "_legal_block": legal_block,
         "_legal_subdiv": legal_subdiv,
+        "_legal_unit": legal_unit,
+        "_city_hint": clean_city(hint.group(1)) if hint else "",
     }
 
 
-def norm_addr(rec):
-    a = (rec.get("address") or "").strip().upper()
-    sd = (rec.get("sale_date") or "").strip()
-    return (a, sd) if a else None
-
-
-def load_known_docs():
+def load_records():
     if not RECORDS_PATH.exists():
-        return {}, set(), {}, []
-    prev = json.loads(RECORDS_PATH.read_text(encoding="utf-8"))
-    # 2026-09-22: used to be a bare set of doc_numbers -- once a doc_number
-    # was seen once, it was skipped forever, even if owner/address/loan_amount
-    # all came back blank that first time (e.g. a grantor-label format
-    # extract_owner() didn't cover yet, added later). Confirmed live on doc
-    # 202199004170 (Carlton Ray Creasy): loan_amount is plainly extractable
-    # ($164,244.00, right there in the PDF body) but stayed blank on the
-    # dashboard indefinitely because this doc_number was already "known".
-    # Now a dict keyed by doc_number so main() can tell complete from
-    # incomplete and only skip the former.
-    known_docs = {r.get("doc_number"): r for r in prev if r.get("doc_number")}
-    # The pre-existing manually-seeded records (source=guadalupe_pdf_manual)
-    # use their own doc-number scheme (transcribed TS-/case IDs, e.g.
-    # "CCFile-202199004170") that never matches this script's own doc
-    # numbers (build_record() would produce "202199004170", no prefix) --
-    # doc_number alone missed 21 of 37 as true duplicates on a live test run
-    # (2026-09-18) -- same address+sale_date already covered by a manual
-    # entry, re-added as a "new" auto entry with none of that record's
-    # existing ARV/ghl_pushed enrichment. Guard on (address, sale_date) too,
-    # and -- 2026-09-22 -- also use it as the backfill lookup key for exactly
-    # these manually-seeded records, since doc_number will never match them.
-    known_addrs = {norm_addr(r) for r in prev if norm_addr(r)}
-    known_by_addr = {norm_addr(r): r for r in prev if norm_addr(r)}
-    return known_docs, known_addrs, known_by_addr, prev
+        return []
+    return json.loads(RECORDS_PATH.read_text(encoding="utf-8"))
+
+
+def _addr_key(rec):
+    toks = re.findall(r"[A-Z0-9]+", (rec.get("address") or "").upper())
+    return (toks[0], toks[1]) if len(toks) >= 2 and toks[0].isdigit() else None
+
+
+def _name_tokens(rec):
+    skip = {"AND", "LLC", "INC", "THE", "III", "TRUST"}
+    return {t for t in re.findall(r"[A-Z]+", (rec.get("owner") or "").upper()) if len(t) > 2 and t not in skip}
+
+
+def _amount(rec):
+    try:
+        return float(rec.get("loan_amount") or 0)
+    except ValueError:
+        return 0.0
+
+
+def find_existing(rec, records):
+    """The record already on file for this notice, or None. Address decides when both have one;
+    otherwise document number, borrower name, then loan amount."""
+    same_sale = [r for r in records if r.get("sale_date") == rec.get("sale_date")]
+    for r in same_sale:
+        if rec.get("notice_key") and r.get("notice_key") == rec["notice_key"]:
+            return r
+    key = _addr_key(rec)
+    if key:
+        for r in same_sale:
+            if _addr_key(r) == key:
+                return r
+    open_ = [r for r in same_sale if not (key and _addr_key(r))]
+    names = _name_tokens(rec)
+    for r in open_:
+        other = _name_tokens(r)
+        if r.get("doc_number") == rec.get("doc_number") and not (names and other and not names & other):
+            return r
+    for r in open_:
+        if len(names & _name_tokens(r)) >= 2:
+            return r
+    for r in open_:
+        if _amount(rec) and _amount(r) == _amount(rec):
+            return r
+    return None
 
 
 # Fields build_record() actually produces from the PDF text -- safe to
@@ -387,6 +578,7 @@ def load_known_docs():
 SCRAPER_OWNED_FIELDS = [
     "owner", "address", "city", "zip", "lender", "loan_amount",
     "mail_addr", "appraised_value", "prop_id", "deed_date",  # 2026-10-01: GCAD-sourced
+    "loan_date",
 ]
 
 
@@ -411,14 +603,14 @@ def backfill(existing, rec):
 
 
 # ── GCAD parcel enrichment (2026-10-01) ────────────────────────────────────────
-def _gcad_query(where):
+def _gcad_query(where, count=10):
     url = GCAD_PARCELS_URL + "?" + urllib.parse.urlencode({
         "where": where,
         "outFields": "file_as_name,legal_desc,tract_or_lot,block,situs_num,"
                       "situs_street,situs_street_prefx,situs_street_sufix,"
                       "situs_city,situs_zip,addr_line1,addr_city,addr_state,zip,"
                       "market,Deed_Date,prop_id",
-        "resultRecordCount": "10",
+        "resultRecordCount": str(count),
         "f": "json",
     })
     req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
@@ -427,21 +619,48 @@ def _gcad_query(where):
     return [f["attributes"] for f in data.get("features", [])]
 
 
-def _gcad_pick_candidate(candidates, subdiv_sig):
-    """Lot+block alone is usually unique, but not always (same numbers can
-    recur in a different subdivision elsewhere in the county) -- when more
-    than one candidate comes back, prefer one whose legal_desc contains the
-    notice's own subdivision name word(s)."""
-    if len(candidates) == 1:
-        return candidates[0]
-    if not subdiv_sig:
-        return candidates[0]
-    sig_words = [w for w in re.split(r"\s+", subdiv_sig.upper()) if len(w) >= 4]
+_SUBDIV_GENERIC = {"SUBDIVISION", "SUBD", "SUB", "ADDITION", "UNIT", "UN", "PHASE", "PHASES", "PH",
+                   "SECTION", "SEC", "THE", "OF", "PUD", "NO", "AC"}
+def _subdiv_parts(name):
+    """Split a subdivision name into (name words, unit designators)."""
+    words, units = [], set()
+    name = re.sub(r"(?<=\w)\.(?=\w)", "", name)                 # HILl.S, P.U.D
+    name = re.sub(r"(?<=[A-KM-Z])l(?=[A-Z])", "I", name).upper()    # OCR: SPRlNGS
+    name = re.sub(r"\b(UNIT|PH)\s*-?\s*(?=\w)", r"\1 ", name)        # UNIT2, UNIT-E3
+    name = re.sub(r"(?<=\w)-(?=\w)", "", name)                      # 3-A
+    for tok in re.findall(r"[A-Z0-9]+", name):
+        tok = _NUMBER_WORDS.get(tok, tok)
+        if tok in _SUBDIV_GENERIC:
+            continue
+        if any(c.isdigit() for c in tok) or len(tok) == 1 or re.fullmatch(r"I[A-Z]", tok):
+            units.add(norm_unit(tok))
+        else:
+            words.append(tok)
+    return words, units
+
+
+def _gcad_pick_candidate(candidates, subdiv, unit):
+    """The one parcel whose subdivision name matches the notice, or None. Lot and block numbers
+    repeat all over the county, so a parcel is never taken on those alone."""
+    words, units = _subdiv_parts(subdiv or "")
+    if unit:
+        units.add(norm_unit(unit))
+    units |= {u[0] + "B" for u in units if re.fullmatch(r"\d8", u)}   # OCR reads 1B as 18
+    if not words:
+        return None
+    matches = []
     for c in candidates:
         legal = (c.get("legal_desc") or "").upper()
-        if any(w in legal for w in sig_words):
-            return c
-    return candidates[0]
+        legal = re.sub(r"\bLOT:\s*\S+|\bBLK:\s*\S+|\bADDN:", " ", legal)   # "LOT: 1 BLK: 2 NAME" form
+        c_words, c_units = _subdiv_parts(re.split(r"\bBLOCK\b", legal)[0])
+        if set(c_words) == set(words):
+            matches.append((c, c_units))
+    if units:
+        exact = [(c, u) for c, u in matches if units & u]
+        matches = exact or [(c, u) for c, u in matches if not u]
+    if len({c.get("prop_id") for c, _ in matches}) != 1:
+        return None
+    return matches[0][0]
 
 
 _GCAD_SUFFIXES = {"DRIVE","DR","LANE","LN","ROAD","RD","BOULEVARD","BLVD","STREET","ST","AVENUE","AVE","COURT","CT","CIRCLE","CIR",
@@ -476,6 +695,7 @@ def enrich_by_address(records):
             rec["owner"] = str(c["file_as_name"]).title()
             rec["flags"] = [f for f in rec.get("flags", []) if f != "NO OWNER - PARSE MISS"]
             rec["enrich_source"] = "GCAD:address (owner from roll)"
+            rec["flags"].append("OWNER FROM COUNTY ROLL - VERIFY")
         if not rec.get("mail_addr") and c.get("addr_line1"):
             rec["mail_addr"] = ", ".join(str(x) for x in (c.get("addr_line1"), c.get("addr_city"), c.get("addr_state"), c.get("zip")) if x)
         if not rec.get("appraised_value") and c.get("market"):
@@ -506,15 +726,20 @@ def enrich_from_gcad(records):
     for rec in targets:
         lot = rec["_legal_lot"].replace("'", "''")
         blk = rec["_legal_block"].replace("'", "''")
-        where = f"UPPER(tract_or_lot)='{lot}' AND UPPER(block)='{blk}'"
+        words, _ = _subdiv_parts(rec.get("_legal_subdiv") or "")
+        if not words:
+            continue
+        blocks_in = "'I','1'" if blk == "I" else f"'{blk}'"   # OCR: "BLOCK I" may be 1
+        where = (f"UPPER(tract_or_lot)='{lot}' AND UPPER(block) IN ({blocks_in}) "
+                 f"AND UPPER(legal_desc) LIKE '%{words[0]}%'")
         try:
-            candidates = _gcad_query(where)
+            candidates = _gcad_query(where, count=100)
         except Exception as e:
             log.warning(f"  GCAD lookup failed for lot={lot} block={blk}: {e}")
             continue
-        if not candidates:
+        c = _gcad_pick_candidate(candidates, rec.get("_legal_subdiv"), rec.get("_legal_unit"))
+        if c is None:
             continue
-        c = _gcad_pick_candidate(candidates, rec.get("_legal_subdiv"))
 
         if not rec.get("address") and c.get("situs_num") and c.get("situs_street"):
             parts = [c.get("situs_street_prefx"), c["situs_street"], c.get("situs_street_sufix")]
@@ -525,6 +750,7 @@ def enrich_from_gcad(records):
                 rec["zip"] = str(c["situs_zip"])[:5]
         if not rec.get("owner") and c.get("file_as_name"):
             rec["owner"] = str(c["file_as_name"]).title()
+            rec.setdefault("flags", []).append("OWNER FROM COUNTY ROLL - VERIFY")
         if not rec.get("mail_addr") and c.get("addr_line1"):
             mail_parts = [c.get("addr_line1"), c.get("addr_city"), c.get("addr_state"), c.get("zip")]
             rec["mail_addr"] = ", ".join(str(p) for p in mail_parts if p)
@@ -535,6 +761,8 @@ def enrich_from_gcad(records):
         if not rec.get("deed_date") and c.get("Deed_Date"):
             rec["deed_date"] = c["Deed_Date"]
 
+        if rec.get("address") and not rec.get("city"):
+            rec["city"] = rec.get("_city_hint", "")
         if rec.get("address"):
             rec["flags"] = [f for f in rec.get("flags", []) if f != "NO ADDRESS - LEGAL DESC ONLY"]
         if rec.get("owner"):
@@ -688,9 +916,9 @@ def fetch_on_market_status(records):
 
 
 def main():
-    known_docs, known_addrs, known_by_addr, prev_records = load_known_docs()
+    prev_records = load_records()
     new_records = []
-    skipped_dupe_addr = 0
+    skipped_known = 0
     total_blocks = 0
     addr_hits = 0
     backfilled = 0
@@ -700,49 +928,41 @@ def main():
         if not pdf_bytes:
             log.info(f"{sale_date.strftime('%Y-%m-%d')}: no PDF posted yet")
             continue
-        pages = extract_text(pdf_bytes)
-        blocks = split_notices(pages)
+        pages, stamped = extract_text(pdf_bytes)
+        blocks = split_notices(pages, stamped)
         log.info(f"{sale_date.strftime('%Y-%m-%d')}: {len(blocks)} notices in PDF ({url})")
         total_blocks += len(blocks)
 
         for idx, block in enumerate(blocks):
             rec = build_record(block, sale_date, idx)
-            # Enrich from GCAD before the dedup/backfill decision below, so
-            # it reaches BOTH brand-new leads and the existing backlog --
-            # backfill() further down copies whatever this fills onto an
-            # already-known record via SCRAPER_OWNED_FIELDS.
+            # Enrich from GCAD before matching, so it reaches both brand-new leads and
+            # the existing backlog through backfill() below.
             if rec.get("_legal_lot") and rec.get("_legal_block") and (not rec["address"] or not rec["owner"]):
                 enrich_from_gcad([rec])
-            na = norm_addr(rec)
-            existing = known_docs.get(rec["doc_number"]) or (known_by_addr.get(na) if na else None)
+            existing = find_existing(rec, prev_records + new_records)
             if existing is not None:
+                skipped_known += 1
+                existing.setdefault("notice_key", rec["notice_key"])
                 if not record_complete(existing):
-                    # backfill in place -- never touch dashboard-owned
-                    # fields (ghl_pushed, dash_phone, arv_estimate,
-                    # on_market*, notes, etc.)
+                    # backfill in place -- never touch dashboard-owned fields
+                    # (ghl_pushed, dash_phone, arv_estimate, on_market*, notes, etc.)
                     changed = backfill(existing, rec)
                     if changed:
                         backfilled += 1
                         log.info(f"  backfilled {existing.get('doc_number')}: {', '.join(changed)}")
                 continue
-            if na and na in known_addrs:
-                # covers both "already in records.json" and "already added
-                # earlier in this same run" (e.g. one real notice that this
-                # PDF's messier page-stamp layout split into two blocks,
-                # confirmed live 2026-09-18 on the Oct 6 PDF: 309 Sunrose
-                # Lane came back twice under two different doc numbers)
-                skipped_dupe_addr += 1
-                continue
             if rec["address"]:
                 addr_hits += 1
-            known_docs[rec["doc_number"]] = rec
-            if na:
-                known_addrs.add(na)
+            used = {r.get("doc_number") for r in prev_records + new_records}
+            base, n = rec["doc_number"], 2
+            while rec["doc_number"] in used:
+                rec["doc_number"] = f"{base}-{n}"
+                n += 1
             new_records.append(rec)
 
     log.info(f"ADDRESS extraction: {addr_hits}/{len(new_records)} new notices yielded a street address "
               f"(out of {total_blocks} total notices seen across all sale-date PDFs)")
-    log.info(f"Skipped {skipped_dupe_addr} notices already covered by an existing record (same address+sale_date)")
+    log.info(f"{skipped_known} notices already covered by an existing record")
     log.info(f"Backfilled {backfilled} existing incomplete record(s) with fields this run could now extract")
 
     for r in new_records:
@@ -750,6 +970,8 @@ def main():
         r.pop("_legal_lot", None)
         r.pop("_legal_block", None)
         r.pop("_legal_subdiv", None)
+        r.pop("_legal_unit", None)
+        r.pop("_city_hint", None)
 
     # drop past-sale-date prev records the same way purge_past_leads.py would on next run;
     # just append new ones here, purge runs separately per repo convention.
