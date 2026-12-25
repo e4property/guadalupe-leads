@@ -398,6 +398,10 @@ def backfill(existing, rec):
     """Fill blank scraper-owned fields on an existing record from a fresh
     parse. Never touches dashboard-owned fields. Returns the list of field
     names actually changed."""
+    # 2026-12-24: records checked by hand against the notice are never refilled from a
+    # later parse (merged notice blocks can carry a neighbor's values).
+    if existing.get("hand_verified"):
+        return []
     changed = []
     for field in SCRAPER_OWNED_FIELDS:
         if not existing.get(field) and rec.get(field):
