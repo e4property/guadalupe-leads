@@ -184,10 +184,14 @@
     "stacked": false,
     "score": 8,
     "on_market": false,
-    "on_market_status": "",
-    "on_market_checked_at": "2026-12-25T14:42:06Z",
+    "on_market_status": "SOLD",
+    "on_market_checked_at": "2026-12-26T18:11:49Z",
     "hand_verified": true,
-    "notice_key": "c5f840327401"
+    "notice_key": "c5f840327401",
+    "arv_estimate": 426200,
+    "arv_status": "SOLD",
+    "arv_sqft": 3019,
+    "arv_fetched_at": "2026-12-26T18:11:49Z"
   },
   {
     "type": "NOF",
@@ -277,7 +281,7 @@
     "score": 8,
     "on_market": false,
     "on_market_status": "SOLD",
-    "on_market_checked_at": "2026-12-25T14:42:09Z",
+    "on_market_checked_at": "2026-12-26T17:16:26Z",
     "hand_verified": true,
     "notice_key": "988f7f7b1159"
   },
@@ -415,10 +419,16 @@
     "land_value": "",
     "stacked": false,
     "score": 8,
-    "on_market_checked_at": "2026-12-23T14:41:38Z",
+    "on_market_checked_at": "2026-12-26T18:12:50Z",
     "enrich_source": "GCAD:address (owner from roll)",
     "hand_verified": true,
-    "notice_key": "a08c7c818c54"
+    "notice_key": "a08c7c818c54",
+    "on_market": false,
+    "on_market_status": "OFF_MARKET",
+    "arv_estimate": 360611,
+    "arv_status": "OFF_MARKET",
+    "arv_sqft": 2677,
+    "arv_fetched_at": "2026-12-26T18:12:50Z"
   },
   {
     "type": "NOF",
@@ -507,9 +517,13 @@
     "score": 8,
     "on_market": true,
     "on_market_status": "FOR_SALE",
-    "on_market_checked_at": "2026-12-23T14:41:41Z",
+    "on_market_checked_at": "2026-12-26T17:17:45Z",
     "hand_verified": true,
-    "notice_key": "840ffde8ef22"
+    "notice_key": "840ffde8ef22",
+    "arv_estimate": 249940,
+    "arv_status": "FOR_SALE",
+    "arv_sqft": 2210,
+    "arv_fetched_at": "2026-12-26T17:17:45Z"
   },
   {
     "type": "NOF",
@@ -551,9 +565,13 @@
     "score": 8,
     "on_market": false,
     "on_market_status": "SOLD",
-    "on_market_checked_at": "2026-12-25T14:42:11Z",
+    "on_market_checked_at": "2026-12-26T18:13:52Z",
     "hand_verified": true,
-    "notice_key": "3f4e42b52874"
+    "notice_key": "3f4e42b52874",
+    "arv_estimate": 341571,
+    "arv_status": "SOLD",
+    "arv_sqft": 1901,
+    "arv_fetched_at": "2026-12-26T18:13:52Z"
   },
   {
     "type": "NOF",
@@ -596,7 +614,10 @@
     "stacked": false,
     "score": 4,
     "hand_verified": true,
-    "notice_key": "36145d621e00"
+    "notice_key": "36145d621e00",
+    "on_market": false,
+    "on_market_status": "SOLD",
+    "on_market_checked_at": "2026-12-26T17:18:50Z"
   },
   {
     "type": "NOF",
@@ -734,10 +755,14 @@
     "stacked": false,
     "score": 8,
     "on_market": false,
-    "on_market_status": "",
-    "on_market_checked_at": "2026-12-25T14:42:13Z",
+    "on_market_status": "SOLD",
+    "on_market_checked_at": "2026-12-26T18:14:52Z",
     "hand_verified": true,
-    "notice_key": "d89c59718a85"
+    "notice_key": "d89c59718a85",
+    "arv_estimate": 358049,
+    "arv_status": "SOLD",
+    "arv_sqft": 1990,
+    "arv_fetched_at": "2026-12-26T18:14:52Z"
   },
   {
     "type": "NOF",
@@ -826,10 +851,14 @@
     "stacked": false,
     "score": 8,
     "on_market": false,
-    "on_market_status": "",
-    "on_market_checked_at": "2026-12-25T14:42:15Z",
+    "on_market_status": "SOLD",
+    "on_market_checked_at": "2026-12-26T18:15:53Z",
     "hand_verified": true,
-    "notice_key": "a0f0afc9cef7"
+    "notice_key": "a0f0afc9cef7",
+    "arv_estimate": 320643,
+    "arv_status": "SOLD",
+    "arv_sqft": 1741,
+    "arv_fetched_at": "2026-12-26T18:15:53Z"
   },
   {
     "type": "NOF",
@@ -919,7 +948,7 @@
     "score": 8,
     "on_market": false,
     "on_market_status": "SOLD",
-    "on_market_checked_at": "2026-12-22T14:24:04Z",
+    "on_market_checked_at": "2026-12-26T17:20:58Z",
     "notice_key": "3f7c94d10861"
   },
   {
@@ -962,7 +991,14 @@
     "stacked": false,
     "score": 4,
     "hand_verified": true,
-    "notice_key": "e6f755692c78"
+    "notice_key": "e6f755692c78",
+    "on_market": false,
+    "on_market_status": "SOLD",
+    "on_market_checked_at": "2026-12-26T18:16:52Z",
+    "arv_estimate": 422700,
+    "arv_status": "SOLD",
+    "arv_sqft": 2170,
+    "arv_fetched_at": "2026-12-26T18:16:52Z"
   },
   {
     "type": "NOF",
@@ -1004,7 +1040,7 @@
     "score": 8,
     "on_market": false,
     "on_market_status": "SOLD",
-    "on_market_checked_at": "2026-12-24T14:42:03Z",
+    "on_market_checked_at": "2026-12-26T17:21:59Z",
     "hand_verified": true,
     "notice_key": "3e0675e56868"
   },
@@ -1740,8 +1776,12 @@
     "score": 8,
     "on_market": true,
     "on_market_status": "PENDING",
-    "on_market_checked_at": "2026-12-25T18:13:46Z",
-    "notice_key": "a47cb8e4344f"
+    "on_market_checked_at": "2026-12-26T17:24:09Z",
+    "notice_key": "a47cb8e4344f",
+    "arv_estimate": 263000,
+    "arv_status": "PENDING",
+    "arv_sqft": 1837,
+    "arv_fetched_at": "2026-12-26T17:24:09Z"
   },
   {
     "type": "NOF",
@@ -2154,7 +2194,7 @@
     "enrich_source": "GCAD:address (owner from roll)",
     "on_market": false,
     "on_market_status": "SOLD",
-    "on_market_checked_at": "2026-12-19T14:42:15Z",
+    "on_market_checked_at": "2026-12-26T17:26:12Z",
     "notice_key": "d9906ede2ca9"
   },
   {
@@ -3200,8 +3240,12 @@
     "score": 8,
     "on_market": true,
     "on_market_status": "FOR_SALE",
-    "on_market_checked_at": "2026-12-25T18:13:13Z",
-    "hand_verified": true
+    "on_market_checked_at": "2026-12-26T17:29:14Z",
+    "hand_verified": true,
+    "arv_estimate": 223000,
+    "arv_status": "FOR_SALE",
+    "arv_sqft": 1456,
+    "arv_fetched_at": "2026-12-26T17:29:14Z"
   },
   {
     "type": "NOF",
@@ -3293,7 +3337,7 @@
     "hand_verified": true,
     "on_market": false,
     "on_market_status": "SOLD",
-    "on_market_checked_at": "2026-12-25T18:15:57Z"
+    "on_market_checked_at": "2026-12-26T17:29:17Z"
   },
   {
     "type": "NOF",
@@ -3384,8 +3428,12 @@
     "score": 8,
     "on_market": true,
     "on_market_status": "FOR_SALE",
-    "on_market_checked_at": "2026-12-25T18:13:21Z",
-    "hand_verified": true
+    "on_market_checked_at": "2026-12-26T17:29:21Z",
+    "hand_verified": true,
+    "arv_estimate": 249300,
+    "arv_status": "FOR_SALE",
+    "arv_sqft": 2047,
+    "arv_fetched_at": "2026-12-26T17:29:21Z"
   },
   {
     "type": "NOF",
@@ -3476,7 +3524,7 @@
     "score": 8,
     "on_market": false,
     "on_market_status": "SOLD",
-    "on_market_checked_at": "2026-12-25T18:13:26Z",
+    "on_market_checked_at": "2026-12-26T17:29:24Z",
     "hand_verified": true
   },
   {
@@ -3520,7 +3568,7 @@
     "score": 8,
     "on_market": false,
     "on_market_status": "SOLD",
-    "on_market_checked_at": "2026-12-25T18:13:29Z",
+    "on_market_checked_at": "2026-12-26T17:29:27Z",
     "hand_verified": true
   },
   {
@@ -3562,8 +3610,14 @@
     "land_value": "",
     "stacked": false,
     "score": 8,
-    "on_market_checked_at": "2026-12-25T18:13:32Z",
-    "hand_verified": true
+    "on_market_checked_at": "2026-12-26T18:24:44Z",
+    "hand_verified": true,
+    "on_market": true,
+    "on_market_status": "FOR_SALE",
+    "arv_estimate": 345600,
+    "arv_status": "FOR_SALE",
+    "arv_sqft": 3593,
+    "arv_fetched_at": "2026-12-26T18:24:44Z"
   },
   {
     "type": "NOF",
@@ -3606,7 +3660,7 @@
     "score": 8,
     "on_market": false,
     "on_market_status": "SOLD",
-    "on_market_checked_at": "2026-12-25T18:13:35Z",
+    "on_market_checked_at": "2026-12-26T17:30:29Z",
     "hand_verified": true
   },
   {
@@ -3795,7 +3849,11 @@
     "hand_verified": true,
     "on_market": true,
     "on_market_status": "FOR_SALE",
-    "on_market_checked_at": "2026-12-25T18:16:00Z"
+    "on_market_checked_at": "2026-12-26T17:30:32Z",
+    "arv_estimate": 422235,
+    "arv_status": "FOR_SALE",
+    "arv_sqft": 3147,
+    "arv_fetched_at": "2026-12-26T17:30:32Z"
   },
   {
     "type": "NOF",
@@ -3887,7 +3945,7 @@
     "hand_verified": true,
     "on_market": false,
     "on_market_status": "SOLD",
-    "on_market_checked_at": "2026-12-25T18:16:05Z"
+    "on_market_checked_at": "2026-12-26T17:30:35Z"
   },
   {
     "type": "NOF",
@@ -3929,7 +3987,13 @@
     "stacked": false,
     "score": 8,
     "hand_verified": true,
-    "on_market_checked_at": "2026-12-25T18:16:08Z"
+    "on_market_checked_at": "2026-12-26T18:25:42Z",
+    "on_market": false,
+    "on_market_status": "SOLD",
+    "arv_estimate": 398537,
+    "arv_status": "SOLD",
+    "arv_sqft": 3544,
+    "arv_fetched_at": "2026-12-26T18:25:42Z"
   },
   {
     "type": "NOF",
