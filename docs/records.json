@@ -2367,7 +2367,7 @@
     "land_value": "",
     "stacked": false,
     "score": 8,
-    "on_market_checked_at": "2026-12-19T14:42:19Z",
+    "on_market_checked_at": "2026-12-26T21:20:20Z",
     "hand_verified": true,
     "notice_key": "6aa1e6c72177"
   },
@@ -2409,7 +2409,7 @@
     "land_value": "",
     "stacked": false,
     "score": 8,
-    "on_market_checked_at": "2026-12-19T14:42:21Z",
+    "on_market_checked_at": "2026-12-26T21:20:22Z",
     "hand_verified": true,
     "notice_key": "64a65bd1c38c"
   },
@@ -2453,7 +2453,7 @@
     "score": 8,
     "on_market": false,
     "on_market_status": "SOLD",
-    "on_market_checked_at": "2026-12-19T14:42:23Z",
+    "on_market_checked_at": "2026-12-26T21:20:23Z",
     "hand_verified": true,
     "notice_key": "a59577ddce96"
   },
@@ -2631,7 +2631,8 @@
     "stacked": false,
     "score": 4,
     "hand_verified": true,
-    "notice_key": "feb501cb7a9f"
+    "notice_key": "feb501cb7a9f",
+    "on_market_checked_at": "2026-12-26T21:20:10Z"
   },
   {
     "type": "NOF",
@@ -3021,7 +3022,10 @@
     "stacked": false,
     "score": 4,
     "hand_verified": true,
-    "notice_key": "de5b55e1d838"
+    "notice_key": "de5b55e1d838",
+    "on_market": false,
+    "on_market_status": "OFF_MARKET",
+    "on_market_checked_at": "2026-12-26T21:20:11Z"
   },
   {
     "type": "NOF",
@@ -4282,7 +4286,8 @@
     "appraised_value": 613457,
     "score": 6,
     "ghl_pushed": false,
-    "ghl_id": ""
+    "ghl_id": "",
+    "on_market_checked_at": "2026-12-26T21:20:13Z"
   },
   {
     "type": "APPT",
@@ -4312,7 +4317,10 @@
     "appraised_value": 117371,
     "score": 6,
     "ghl_pushed": false,
-    "ghl_id": ""
+    "ghl_id": "",
+    "on_market": false,
+    "on_market_status": "SOLD",
+    "on_market_checked_at": "2026-12-26T21:20:15Z"
   },
   {
     "type": "APPT",
@@ -4342,6 +4350,7 @@
     "appraised_value": 248323,
     "score": 6,
     "ghl_pushed": false,
-    "ghl_id": ""
+    "ghl_id": "",
+    "on_market_checked_at": "2026-12-26T21:20:18Z"
   }
 ]
