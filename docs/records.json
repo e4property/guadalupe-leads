@@ -2279,9 +2279,9 @@
     "land_value": "",
     "stacked": false,
     "score": 8,
-    "on_market": false,
-    "on_market_status": "",
-    "on_market_checked_at": "",
+    "on_market": true,
+    "on_market_status": "FOR_RENT",
+    "on_market_checked_at": "2026-12-28T23:05:00Z",
     "hand_verified": true,
     "notice_key": "2fd3f43e3610"
   },
@@ -2497,7 +2497,10 @@
     "stacked": false,
     "score": 4,
     "hand_verified": true,
-    "notice_key": "c0f35b15b5c3"
+    "notice_key": "c0f35b15b5c3",
+    "on_market": true,
+    "on_market_status": "FOR_RENT",
+    "on_market_checked_at": "2026-12-28T23:05:10Z"
   },
   {
     "type": "NOF",
