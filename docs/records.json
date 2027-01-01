@@ -3114,7 +3114,7 @@
     "score": 8,
     "on_market": false,
     "on_market_status": "SOLD",
-    "on_market_checked_at": "2026-12-25T18:13:05Z",
+    "on_market_checked_at": "2027-01-01T20:58:58Z",
     "hand_verified": true,
     "notice_key": "cf807ccc6169"
   },
@@ -3158,7 +3158,7 @@
     "score": 8,
     "on_market": false,
     "on_market_status": "SOLD",
-    "on_market_checked_at": "2026-12-25T18:13:08Z",
+    "on_market_checked_at": "2027-01-01T20:59:00Z",
     "hand_verified": true,
     "notice_key": "b85e0e91af1a"
   },
@@ -3202,7 +3202,7 @@
     "score": 8,
     "on_market": false,
     "on_market_status": "",
-    "on_market_checked_at": "2026-12-25T18:13:10Z",
+    "on_market_checked_at": "2027-01-01T20:59:02Z",
     "hand_verified": true,
     "notice_key": "a60c9e41e3bc"
   },
@@ -4042,9 +4042,9 @@
     "stacked": false,
     "score": 8,
     "hand_verified": true,
-    "on_market": true,
-    "on_market_status": "FOR_SALE",
-    "on_market_checked_at": "2026-12-25T18:16:11Z"
+    "on_market": false,
+    "on_market_status": "OFF_MARKET",
+    "on_market_checked_at": "2027-01-01T20:59:04Z"
   },
   {
     "type": "NOF",
@@ -4088,7 +4088,7 @@
     "hand_verified": true,
     "on_market": false,
     "on_market_status": "OFF_MARKET",
-    "on_market_checked_at": "2026-12-25T18:16:14Z"
+    "on_market_checked_at": "2027-01-01T20:59:05Z"
   },
   {
     "type": "NOF",
@@ -4130,7 +4130,7 @@
     "stacked": false,
     "score": 8,
     "hand_verified": true,
-    "on_market_checked_at": "2026-12-25T18:16:18Z"
+    "on_market_checked_at": "2027-01-01T20:59:08Z"
   },
   {
     "type": "NOF",
@@ -4174,7 +4174,7 @@
     "hand_verified": true,
     "on_market": false,
     "on_market_status": "OFF_MARKET",
-    "on_market_checked_at": "2026-12-25T18:16:20Z"
+    "on_market_checked_at": "2027-01-01T20:59:10Z"
   },
   {
     "type": "NOF",
@@ -4217,7 +4217,7 @@
     "score": 8,
     "enrich_source": "GCAD:address (owner from roll)",
     "hand_verified": true,
-    "on_market_checked_at": "2026-12-25T18:16:23Z"
+    "on_market_checked_at": "2027-01-01T20:59:12Z"
   },
   {
     "type": "NOF",
@@ -4261,7 +4261,7 @@
     "hand_verified": true,
     "on_market": false,
     "on_market_status": "OFF_MARKET",
-    "on_market_checked_at": "2026-12-25T18:16:26Z"
+    "on_market_checked_at": "2027-01-01T20:59:14Z"
   },
   {
     "type": "APPT",
