@@ -2014,7 +2014,7 @@
     "stacked": false,
     "score": 8,
     "enrich_source": "GCAD:address (owner from roll)",
-    "on_market_checked_at": "2026-12-25T18:13:55Z",
+    "on_market_checked_at": "2027-01-01T19:31:44Z",
     "hand_verified": true,
     "notice_key": "f95a1b55fc31"
   },
@@ -2676,7 +2676,7 @@
     "stacked": false,
     "score": 8,
     "enrich_source": "GCAD:address (owner from roll)",
-    "on_market_checked_at": "2026-12-25T18:13:57Z",
+    "on_market_checked_at": "2027-01-01T19:31:45Z",
     "notice_key": "dca40d65f753"
   },
   {
@@ -2718,7 +2718,7 @@
     "stacked": false,
     "score": 8,
     "enrich_source": "GCAD:address (owner from roll)",
-    "on_market_checked_at": "2026-12-25T18:13:59Z",
+    "on_market_checked_at": "2027-01-01T19:31:46Z",
     "notice_key": "fa2aa2e24c5c"
   },
   {
@@ -2761,7 +2761,7 @@
     "score": 8,
     "on_market": false,
     "on_market_status": "SOLD",
-    "on_market_checked_at": "2026-12-25T18:12:54Z",
+    "on_market_checked_at": "2027-01-01T19:31:48Z",
     "hand_verified": true,
     "notice_key": "6412973080e0"
   },
@@ -2806,7 +2806,7 @@
     "enrich_source": "GCAD:address (owner from roll)",
     "on_market": false,
     "on_market_status": "OFF_MARKET",
-    "on_market_checked_at": "2026-12-25T18:14:02Z",
+    "on_market_checked_at": "2027-01-01T19:31:49Z",
     "notice_key": "2096b37fe3db"
   },
   {
@@ -2849,7 +2849,7 @@
     "score": 8,
     "on_market": true,
     "on_market_status": "PENDING",
-    "on_market_checked_at": "2026-12-25T18:14:05Z",
+    "on_market_checked_at": "2027-01-01T19:31:51Z",
     "notice_key": "8d901dfacc01"
   },
   {
@@ -2892,7 +2892,7 @@
     "score": 8,
     "on_market": false,
     "on_market_status": "SOLD",
-    "on_market_checked_at": "2026-12-25T18:12:57Z",
+    "on_market_checked_at": "2027-01-01T19:31:53Z",
     "hand_verified": true,
     "notice_key": "c572669f8090"
   },
@@ -2936,7 +2936,7 @@
     "score": 8,
     "on_market": false,
     "on_market_status": "SOLD",
-    "on_market_checked_at": "2026-12-25T18:14:08Z",
+    "on_market_checked_at": "2027-01-01T19:31:54Z",
     "hand_verified": true,
     "notice_key": "b335ad6b8cc7"
   },
@@ -2980,7 +2980,7 @@
     "score": 8,
     "on_market": false,
     "on_market_status": "SOLD",
-    "on_market_checked_at": "2026-12-25T18:13:00Z",
+    "on_market_checked_at": "2027-01-01T19:31:56Z",
     "hand_verified": true,
     "notice_key": "34c64c7c5144"
   },
@@ -3068,7 +3068,7 @@
     "land_value": "",
     "stacked": false,
     "score": 8,
-    "on_market_checked_at": "2026-12-25T18:13:02Z",
+    "on_market_checked_at": "2027-01-01T19:31:57Z",
     "on_market": false,
     "on_market_status": "SOLD",
     "hand_verified": true,
